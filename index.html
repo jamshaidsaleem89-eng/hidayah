@@ -278,29 +278,47 @@ footer{padding:34px max(4vw,16px) 40px;font-size:14px;color:var(--dim)}
 footer .wrap{display:flex;flex-wrap:wrap;gap:18px 30px;justify-content:space-between;align-items:center}
 footer .fl{display:flex;flex-wrap:wrap;gap:22px}
 footer a{text-decoration:none;color:var(--soft)}footer a:hover{color:var(--ink)}
+/* language picker */
+.langsel{position:relative;display:flex;align-items:center;gap:6px;border-radius:999px;background:rgba(255,255,255,.7);box-shadow:0 0 0 1px var(--line);padding:0 12px;height:42px;margin-inline-start:auto;margin-inline-end:10px;color:var(--ink);font-size:14px}
+.langsel svg{width:18px;height:18px;flex:none}
+.langsel select{appearance:none;-webkit-appearance:none;border:0;background:transparent;font:inherit;color:inherit;cursor:pointer;padding:0 2px;outline-offset:4px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+html:not([lang=en]) h1,html:not([lang=en]) h2,html:not([lang=en]) h3{letter-spacing:-.01em}
+html[lang=ar] *,html[lang=zh-Hans] h1,html[lang=ja] h1,html[lang=ko] h1{letter-spacing:0!important}
+html[dir=rtl] .ticks li,html[dir=rtl] .unl li{text-align:right}
+html[lang=ar] body,html[lang=ar] body *:not([lang=ar]):not(.arw){font-family:"SF Arabic","Geeza Pro","Noto Sans Arabic","Segoe UI",Tahoma,sans-serif!important}
+html[lang=ar] h1,html[lang=ar] h2{font-weight:600;line-height:1.25}
+html[lang=ar] .sky .ar{display:none}
+html[dir=rtl] .sky,html[dir=rtl] .dm,html[dir=rtl] .kh,html[dir=rtl] .rail,html[dir=rtl] .gal-nav{direction:ltr}
+html[dir=rtl] .sky .name{text-align:left}
+html[lang=ko] body *{word-break:keep-all}
+@media(max-width:880px){.langsel{margin-inline-start:auto;margin-inline-end:0}.top .cta{margin-inline-start:0}}
+@media(max-width:560px){.top{gap:8px}.langsel{padding:0 10px;height:40px;gap:5px}.top .cta{padding:7px 7px 7px 14px;font-size:14px;gap:8px}.top .cta i{width:28px;height:28px}}
+@media(max-width:360px){.brand span.bn{display:none}}
 </style>
 </head>
 <body>
 
 <nav class="top" aria-label="Main">
   <a class="brand" href="#top"><img src="assets/icon.webp" alt="" width="34" height="34">Hidayah</a>
-  <div class="links"><a href="#sky">Prayer</a><a href="#quran">Quran</a><a href="#tasbeeh">Tasbeeh</a><a href="#family">Family</a><a href="#premium">Premium</a><a href="#faq">FAQ</a></div>
-  <a class="cta" href="https://apps.apple.com/app/id6771751354">Get the app <i><svg viewBox="0 0 24 24"><path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="#0b0c10" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></i></a>
+  <div class="links"><a href="#sky" data-t="nav.prayer">Prayer</a><a href="#quran" data-t="nav.quran">Quran</a><a href="#tasbeeh" data-t="nav.tasbeeh">Tasbeeh</a><a href="#family" data-t="nav.family">Family</a><a href="#premium" data-t="nav.premium">Premium</a><a href="#faq" data-t="nav.faq">FAQ</a></div>
+  <label class="langsel"><span class="sr" data-t="foot.lang">Language</span><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z" fill="none" stroke="currentColor" stroke-width="1.8"/></svg><select id="langsel"></select></label>
+  <a class="cta" href="https://apps.apple.com/app/id6771751354"><span data-t="nav.cta">Get the app</span> <i><svg viewBox="0 0 24 24"><path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="#0b0c10" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></i></a>
 </nav>
 
 <header class="hero" id="top">
   <div class="panel mesh p-lime">
     <div class="grid">
       <div class="copy">
-        <h1>Make the Quran your daily light.</h1>
-        <p class="lead">Read word by word, pray on time with the Azan, count your Tasbeeh and grow in faith with your family. One calm app, with no ads, ever.</p>
+        <h1 data-t="hero.h1">Make the Quran your daily light.</h1>
+        <p class="lead" data-t="hero.lead">Read word by word, pray on time with the Azan, count your Tasbeeh and grow in faith with your family. One calm app, with no ads, ever.</p>
         <div class="row">
-          <a class="store" href="https://apps.apple.com/app/id6771751354" aria-label="Download Hidayah on the App Store">
+          <a class="store" href="https://apps.apple.com/app/id6771751354" aria-label="Download Hidayah on the App Store" data-ta="store.aria">
             <svg class="apple" viewBox="0 0 24 24" aria-hidden="true"><path d="M16.37 12.6c-.02-2.2 1.8-3.26 1.88-3.31-1.03-1.5-2.62-1.7-3.18-1.72-1.35-.14-2.64.8-3.33.8-.69 0-1.74-.78-2.87-.76-1.47.02-2.83.86-3.6 2.18-1.54 2.66-.39 6.6 1.1 8.76.73 1.06 1.6 2.24 2.73 2.2 1.1-.05 1.51-.71 2.84-.71 1.32 0 1.7.71 2.86.69 1.18-.02 1.93-1.07 2.65-2.13.84-1.22 1.18-2.41 1.2-2.47-.03-.01-2.3-.88-2.32-3.5zM14.2 6.1c.6-.73 1.01-1.75.9-2.76-.87.04-1.92.58-2.54 1.31-.56.64-1.05 1.67-.92 2.66.97.07 1.96-.49 2.56-1.21z"/></svg>
-            <span class="t"><small>Download on the</small><b>App Store</b></span>
+            <span class="t"><small data-t="store.small">Download on the</small><b>App Store</b></span>
             <span class="go"><svg viewBox="0 0 24 24"><path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="#0b0c10" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
           </a>
-          <p class="note"><b>Free to start</b>iPhone · iPad · Apple Watch</p>
+          <p class="note"><b data-t="hero.free">Free to start</b>iPhone · iPad · Apple Watch</p>
         </div>
       </div>
       <div class="stage" aria-hidden="true">
@@ -313,56 +331,56 @@ footer a{text-decoration:none;color:var(--soft)}footer a:hover{color:var(--ink)}
       </div>
     </div>
   </div>
-  <div class="strip"><span><i></i>12 languages</span><span><i></i>No ads, ever</span><span><i></i>No tracking</span><span><i></i>No account needed</span><span><i></i>Apple Watch & widgets</span></div>
+  <div class="strip"><span><i></i><span data-t="strip.1">12 languages</span></span><span><i></i><span data-t="strip.2">No ads, ever</span></span><span><i></i><span data-t="strip.3">No tracking</span></span><span><i></i><span data-t="strip.4">No account needed</span></span><span><i></i><span data-t="strip.5">Apple Watch &amp; widgets</span></span></div>
 </header>
 
 <section class="band" id="sky">
   <div class="wrap">
     <div class="head">
-      <div><span class="eyebrow"><img src="assets/3d-prayer.webp" alt="">Prayer times & Azan</span><h2>A sky that follows every prayer.</h2></div>
-      <p class="lead">Hidayah's Home changes colour with the day, from the deep blue of Fajr to the warm light of Maghrib. Tap a prayer to see it.</p>
+      <div><span class="eyebrow"><img src="assets/3d-prayer.webp" alt=""><span data-t="sky.eyebrow">Prayer times & Azan</span></span><h2 data-t="sky.h2">A sky that follows every prayer.</h2></div>
+      <p class="lead" data-t="sky.lead">Hidayah's Home changes colour with the day, from the deep blue of Fajr to the warm light of Maghrib. Tap a prayer to see it.</p>
     </div>
     <div class="skybox">
       <div class="sky mesh p-night" id="skycard">
-        <div class="lbl"><i><svg viewBox="0 0 24 24" width="16" height="16"><path d="M12 3v3M5 12H2M22 12h-3M6 6 4 4M18 6l2-2M7 17a5 5 0 0 1 10 0" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg></i>Next prayer</div>
+        <div class="lbl"><i><svg viewBox="0 0 24 24" width="16" height="16"><path d="M12 3v3M5 12H2M22 12h-3M6 6 4 4M18 6l2-2M7 17a5 5 0 0 1 10 0" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg></i><span data-t="sky.next">Next prayer</span></div>
         <div class="name" id="skyname">Fajr</div>
         <div class="ar" id="skyar" lang="ar" dir="rtl">الفجر</div>
         <div class="dm" id="skytime"></div>
         <span class="left"><i></i><span id="skyleft">in 8h 54m</span></span>
         <svg class="arc" viewBox="0 0 280 150" aria-hidden="true"><path d="M10 140 Q140 -20 270 140" fill="none" stroke="rgba(255,255,255,.6)" stroke-width="2" stroke-dasharray="4 7"/><line x1="0" y1="140" x2="280" y2="140" stroke="rgba(255,255,255,.55)" stroke-width="1.5"/><g id="orb"></g></svg>
-        <div class="tl" id="tl" role="group" aria-label="Choose a prayer"></div>
+        <div class="tl" id="tl" role="group" aria-label="Choose a prayer" data-ta="sky.choose"></div>
       </div>
       <div class="skyside">
-        <div class="tile"><img src="assets/3d-namaz.webp" alt=""><div><h3>Azan at every prayer</h3><p>Full Azan with a choice of voices, right on time.</p></div></div>
-        <div class="tile"><img src="assets/3d-qibla.webp" alt=""><div><h3>Qibla, anywhere</h3><p>Distance to the Kaaba and a true-north bearing.</p></div></div>
-        <div class="tile"><img src="assets/3d-mosque.webp" alt=""><div><h3>Azaan check</h3><p>Tests your phone and fixes what could stop the Azan.</p></div></div>
+        <div class="tile"><img src="assets/3d-namaz.webp" alt=""><div><h3 data-t="tile.1h">Azan at every prayer</h3><p data-t="tile.1p">Full Azan with a choice of voices, right on time.</p></div></div>
+        <div class="tile"><img src="assets/3d-qibla.webp" alt=""><div><h3 data-t="tile.2h">Qibla, anywhere</h3><p data-t="tile.2p">Distance to the Kaaba and a true-north bearing.</p></div></div>
+        <div class="tile"><img src="assets/3d-mosque.webp" alt=""><div><h3 data-t="tile.3h">Azaan check</h3><p data-t="tile.3p">Tests your phone and fixes what could stop the Azan.</p></div></div>
       </div>
     </div>
-    <p class="sample">Sample times for Madinah. The app uses your own location.</p>
+    <p class="sample" data-t="sky.sample">Sample times for Madinah. The app uses your own location.</p>
   </div>
 </section>
 
 <section class="band soft" id="quran">
   <div class="wrap split">
     <div>
-      <span class="eyebrow" style="background:#fff"><img src="assets/3d-quran.webp" alt="">The Holy Quran</span>
-      <h2>Understand every word you read.</h2>
-      <p class="lead" style="margin-top:20px">Tap a word to see its meaning, just like in the app.</p>
+      <span class="eyebrow" style="background:#fff"><img src="assets/3d-quran.webp" alt=""><span data-t="quran.eyebrow">The Holy Quran</span></span>
+      <h2 data-t="quran.h2">Understand every word you read.</h2>
+      <p class="lead" style="margin-top:20px" data-t="quran.lead">Tap a word to see its meaning, just like in the app.</p>
       <div class="wbw">
         <div class="ayah" id="wbw"></div>
-        <p class="out" id="wbwout">Tap a word</p>
+        <p class="out" id="wbwout" data-t="quran.tap">Tap a word</p>
       </div>
       <ul class="ticks">
-        <li>Madani 15-line and IndoPak 16-line Mushaf</li>
-        <li>Urdu and English translation with word-by-word meanings</li>
-        <li>6 world-famous Qaris with auto play; offline downloads <span class="pro">Premium</span></li>
-        <li>AI recitation coach for your Tajweed <span class="pro">Premium</span></li>
+        <li data-t="quran.t1">Madani 15-line and IndoPak 16-line Mushaf</li>
+        <li data-t="quran.t2">Urdu and English translation with word-by-word meanings</li>
+        <li data-t="quran.t3">6 world-famous Qaris with auto play; offline downloads <span class="pro">Premium</span></li>
+        <li data-t="quran.t4">AI recitation coach for your Tajweed <span class="pro">Premium</span></li>
       </ul>
     </div>
     <div class="art mesh p-lime">
       <img class="float fa" src="assets/3d-qaida.webp" alt="" aria-hidden="true">
       <img class="float fb f3" src="assets/3d-quran.webp" alt="" aria-hidden="true">
-      <div class="iphone"><img src="assets/reader.webp" alt="Quran reader with Arabic, word meanings and Urdu and English translation"></div>
+      <div class="iphone"><img src="assets/reader.webp" alt="Quran reader with Arabic, word meanings and Urdu and English translation" data-talt="quran.alt"></div>
     </div>
   </div>
 </section>
@@ -370,26 +388,26 @@ footer a{text-decoration:none;color:var(--soft)}footer a:hover{color:var(--ink)}
 <section class="band" id="tasbeeh">
   <div class="wrap split flip">
     <div>
-      <span class="eyebrow"><img src="assets/3d-tasbeeh.webp" alt="">Tasbeeh & Dhikr</span>
-      <h2>A Tasbeeh you can feel.</h2>
-      <p class="lead" style="margin-top:20px">Beads that move with every tap and a gentle vibration for each count. Try it here.</p>
+      <span class="eyebrow"><img src="assets/3d-tasbeeh.webp" alt=""><span data-t="tsb.eyebrow">Tasbeeh & Dhikr</span></span>
+      <h2 data-t="tsb.h2">A Tasbeeh you can feel.</h2>
+      <p class="lead" style="margin-top:20px" data-t="tsb.lead">Beads that move with every tap and a gentle vibration for each count. Try it here.</p>
       <ul class="ticks">
-        <li>Targets of 33, 99 or your own number</li>
-        <li>SubhanAllah, Alhamdulillah, Allahu Akbar, Salawat and more</li>
-        <li>Count from a Home Screen widget or your Apple Watch</li>
-        <li>Morning and evening Adhkar and everyday Duas</li>
+        <li data-t="tsb.t1">Targets of 33, 99 or your own number</li>
+        <li data-t="tsb.t2">SubhanAllah, Alhamdulillah, Allahu Akbar, Salawat and more</li>
+        <li data-t="tsb.t3">Count from a Home Screen widget or your Apple Watch</li>
+        <li data-t="tsb.t4">Morning and evening Adhkar and everyday Duas</li>
       </ul>
     </div>
     <div class="art mesh p-lime">
       <img class="float fa f2" src="assets/3d-tasbeeh.webp" alt="" aria-hidden="true">
       <div style="width:min(100%,470px);z-index:2;position:relative">
         <div class="tsb">
-          <button class="ring" id="ring" type="button" aria-label="Count one SubhanAllah"><svg viewBox="0 0 200 200" id="beads"></svg><span class="n"><span class="dm" id="count"></span></span></button>
+          <button class="ring" id="ring" type="button" aria-label="Count one SubhanAllah" data-ta="tsb.aria"><svg viewBox="0 0 200 200" id="beads"></svg><span class="n"><span class="dm" id="count"></span></span></button>
           <div>
             <span class="arb" lang="ar" dir="rtl">سُبْحَانَ اللّٰهِ</span>
             <b class="t">SubhanAllah</b>
             <p id="tsbnote" aria-live="polite">Glory be to Allah · 0 of 33</p>
-            <button class="tap" id="tap" type="button">Tap to count <i><svg viewBox="0 0 24 24" width="16" height="16"><path d="M12 5v14M5 12h14" stroke="#0b0c10" stroke-width="2.6" stroke-linecap="round"/></svg></i></button>
+            <button class="tap" id="tap" type="button"><span data-t="tsb.tap">Tap to count</span> <i><svg viewBox="0 0 24 24" width="16" height="16"><path d="M12 5v14M5 12h14" stroke="#0b0c10" stroke-width="2.6" stroke-linecap="round"/></svg></i></button>
           </div>
         </div>
       </div>
@@ -400,23 +418,23 @@ footer a{text-decoration:none;color:var(--soft)}footer a:hover{color:var(--ink)}
 <section class="band" id="family" style="padding-top:0">
   <div class="wrap split">
     <div>
-      <span class="eyebrow"><img src="assets/3d-prayer.webp" alt="">Family Circle</span>
-      <h2>Finish the Quran together.</h2>
-      <p class="lead" style="margin-top:20px">One shared Khatam for the whole family. Everyone gets their Juz, and children collect a star for every prayer. No rankings, only encouragement.</p>
+      <span class="eyebrow"><img src="assets/3d-prayer.webp" alt=""><span data-t="fam.eyebrow">Family Circle</span></span>
+      <h2 data-t="fam.h2">Finish the Quran together.</h2>
+      <p class="lead" style="margin-top:20px" data-t="fam.lead">One shared Khatam for the whole family. Everyone gets their Juz, and children collect a star for every prayer. No rankings, only encouragement.</p>
       <ul class="ticks">
-        <li>Juz assigned automatically across the family</li>
-        <li>Prayer star chart for kids, with no separate account</li>
-        <li>A gentle family week summary</li>
-        <li>Shared privately through iCloud with people you invite</li>
+        <li data-t="fam.t1">Juz assigned automatically across the family</li>
+        <li data-t="fam.t2">Prayer star chart for kids, with no separate account</li>
+        <li data-t="fam.t3">A gentle family week summary</li>
+        <li data-t="fam.t4">Shared privately through iCloud with people you invite</li>
       </ul>
     </div>
     <div class="art mesh p-lagoon">
       <div style="width:min(100%,440px);z-index:2;position:relative">
-        <h3 style="color:#fff;font-size:30px">The Ahmed family</h3>
-        <p style="color:rgba(255,255,255,.92);margin-top:6px">Family Khatam · 10 of 30 Juz</p>
+        <h3 style="color:#fff;font-size:30px" data-t="fam.name">The Ahmed family</h3>
+        <p style="color:rgba(255,255,255,.92);margin-top:6px" data-t="fam.khatam">Family Khatam · 10 of 30 Juz</p>
         <div class="kh" id="kh"></div>
-        <div class="kh-legend"><span><i style="background:#d4f23f"></i>Read</span><span><i style="background:#fff"></i>Reading now</span><span><i style="background:rgba(255,255,255,.3)"></i>Still to read</span></div>
-        <p style="color:rgba(255,255,255,.82);font-size:13px;margin-top:12px">Sample family</p>
+        <div class="kh-legend"><span><i style="background:#d4f23f"></i><span data-t="fam.read">Read</span></span><span><i style="background:#fff"></i><span data-t="fam.now">Reading now</span></span><span><i style="background:rgba(255,255,255,.3)"></i><span data-t="fam.todo">Still to read</span></span></div>
+        <p style="color:rgba(255,255,255,.82);font-size:13px;margin-top:12px" data-t="fam.sample">Sample family</p>
       </div>
     </div>
   </div>
@@ -425,8 +443,8 @@ footer a{text-decoration:none;color:var(--soft)}footer a:hover{color:var(--ink)}
 <section class="band soft" id="explore">
   <div class="wrap">
     <div class="head">
-      <h2>Everything for your day, in one calm app.</h2>
-      <p class="lead">From a child's first Arabic letters to large, simple text for grandparents.</p>
+      <h2 data-t="exp.h2">Everything for your day, in one calm app.</h2>
+      <p class="lead" data-t="exp.lead">From a child's first Arabic letters to large, simple text for grandparents.</p>
     </div>
     <div class="explore" id="explore-grid"></div>
   </div>
@@ -435,10 +453,10 @@ footer a{text-decoration:none;color:var(--soft)}footer a:hover{color:var(--ink)}
 <section class="band" id="screens" style="overflow:hidden">
   <div class="wrap">
     <div class="gal-head">
-      <h2>Take a look inside.</h2>
-      <div class="gal-nav"><button type="button" id="prev" aria-label="Previous screens">←</button><button type="button" id="next" aria-label="Next screens">→</button></div>
+      <h2 data-t="gal.h2">Take a look inside.</h2>
+      <div class="gal-nav"><button type="button" id="prev" aria-label="Previous screens" data-ta="gal.prev">←</button><button type="button" id="next" aria-label="Next screens" data-ta="gal.next">→</button></div>
     </div>
-    <div class="rail" id="rail" tabindex="0" aria-label="App screenshots"></div>
+    <div class="rail" id="rail" tabindex="0" aria-label="App screenshots" data-ta="gal.aria"></div>
   </div>
 </section>
 
@@ -446,8 +464,8 @@ footer a{text-decoration:none;color:var(--soft)}footer a:hover{color:var(--ink)}
   <div class="wrap">
     <div class="langbox mesh p-lime">
       <div>
-        <h2>Welcome, in your language.</h2>
-        <p class="lead">The whole app in 12 languages, from the first screen to every setting. Arabic reads right to left, as it should.</p>
+        <h2 data-t="lang.h2">Welcome, in your language.</h2>
+        <p class="lead" data-t="lang.lead">The whole app in 12 languages, from the first screen to every setting. Arabic reads right to left, as it should.</p>
         <div class="salam" id="salam" aria-live="polite">Assalamu Alaikum<small>English</small></div>
       </div>
       <div class="pills" id="pills"></div>
@@ -458,24 +476,24 @@ footer a{text-decoration:none;color:var(--soft)}footer a:hover{color:var(--ink)}
 <section class="band" id="privacy" style="padding-top:0">
   <div class="wrap">
     <div class="head">
-      <h2>Your worship is yours.</h2>
-      <p class="lead">Hidayah keeps your data on your device, never sells it and never shows ads.</p>
+      <h2 data-t="priv.h2">Your worship is yours.</h2>
+      <p class="lead" data-t="priv.lead">Hidayah keeps your data on your device, never sells it and never shows ads.</p>
     </div>
     <div class="promise">
-      <div><b>No ads</b><span>Not now, not ever. Nothing interrupts your recitation.</span></div>
-      <div><b>No tracking</b><span>No third-party trackers following what you read or pray.</span></div>
-      <div><b>No account</b><span>Open the app and start. Sign-in is optional.</span></div>
-      <div><b>On device</b><span>Your data stays on your iPhone. Premium adds sync through your own iCloud.</span></div>
+      <div><b data-t="priv.1b">No ads</b><span data-t="priv.1s">Not now, not ever. Nothing interrupts your recitation.</span></div>
+      <div><b data-t="priv.2b">No tracking</b><span data-t="priv.2s">No third-party trackers following what you read or pray.</span></div>
+      <div><b data-t="priv.3b">No account</b><span data-t="priv.3s">Open the app and start. Sign-in is optional.</span></div>
+      <div><b data-t="priv.4b">On device</b><span data-t="priv.4s">Your data stays on your iPhone. Premium adds sync through your own iCloud.</span></div>
     </div>
-    <p class="more">Read our <a href="privacy.html">Privacy Policy</a>.</p>
+    <p class="more" data-t="priv.more">Read our <a href="privacy.html" data-t="foot.privacy">Privacy Policy</a>.</p>
   </div>
 </section>
 
 <section class="band soft" id="premium">
   <div class="wrap">
     <div class="head">
-      <h2>Free for daily worship. Premium for more.</h2>
-      <p class="lead">Prayer times, Azan, Qibla, Tasbeeh and the Quran are free. Premium unlocks the full experience, with 7 days free on the yearly plan.</p>
+      <h2 data-t="prem.h2">Free for daily worship. Premium for more.</h2>
+      <p class="lead" data-t="prem.lead">Prayer times, Azan, Qibla, Tasbeeh and the Quran are free. Premium unlocks the full experience, with 7 days free on the yearly plan.</p>
     </div>
     <div class="pw">
       <div class="pwh mesh p-lime">
@@ -486,18 +504,18 @@ footer a{text-decoration:none;color:var(--soft)}footer a:hover{color:var(--ink)}
           <img src="assets/3d-mosque.webp" alt="" style="width:18%;right:8%;top:4%">
           <img src="assets/3d-qaida.webp" alt="" style="width:22%;right:3%;top:34%">
         </div>
-        <span class="badge">HIDAYAH PREMIUM</span>
-        <h3>Make the Quran your daily habit</h3>
+        <span class="badge" data-t="prem.badge">HIDAYAH PREMIUM</span>
+        <h3 data-t="prem.h3">Make the Quran your daily habit</h3>
         <ul class="unl">
-          <li>The whole Quran by 6 Qaris, offline</li><li>Hadith audio, including Bukhari in Urdu</li><li>AI recitation coach</li><li>Kids Qaida</li><li>Monthly reports and challenges</li><li>Lock Screen prayer countdown</li><li>iCloud sync across devices</li>
+          <li data-t="prem.u1">The whole Quran by 6 Qaris, offline</li><li data-t="prem.u2">Hadith audio, including Bukhari in Urdu</li><li data-t="prem.u3">AI recitation coach</li><li data-t="prem.u4">Kids Qaida</li><li data-t="prem.u5">Monthly reports and challenges</li><li data-t="prem.u6">Lock Screen prayer countdown</li><li data-t="prem.u7">iCloud sync across devices</li>
         </ul>
       </div>
       <div class="plans">
-        <div class="plan best"><span class="tag">Most popular</span><span class="rad"></span><div><h3>Yearly <span class="save">Save 50%</span></h3><p>7 days free, then $2.50/month</p></div><div class="pr">$29.99<small>per year</small></div></div>
-        <div class="plan"><span class="rad"></span><div><h3>Monthly</h3><p>Cancel anytime</p></div><div class="pr">$4.99<small>per month</small></div></div>
-        <div class="plan"><span class="rad"></span><div><h3>Lifetime</h3><p>Pay once, yours forever</p></div><div class="pr">$79.99<small>one time</small></div></div>
-        <div class="freeline"><b>Always free:</b> prayer times with Azan, Qibla, Tasbeeh, Duas and the Quran with translation. No ads on any plan.</div>
-        <p class="fine">US prices shown; the App Store shows your local price. Subscriptions renew automatically unless cancelled at least 24 hours before the period ends. <a href="terms.html">Terms of Use</a> · <a href="privacy.html">Privacy Policy</a></p>
+        <div class="plan best"><span class="tag" data-t="plan.popular">Most popular</span><span class="rad"></span><div><h3><span data-t="plan.yearly">Yearly</span> <span class="save" data-t="plan.save">Save 50%</span></h3><p data-t="plan.yearlyNote">7 days free, then $2.50/month</p></div><div class="pr">$29.99<small data-t="plan.perYear">per year</small></div></div>
+        <div class="plan"><span class="rad"></span><div><h3 data-t="plan.monthly">Monthly</h3><p data-t="plan.cancel">Cancel anytime</p></div><div class="pr">$4.99<small data-t="plan.perMonth">per month</small></div></div>
+        <div class="plan"><span class="rad"></span><div><h3 data-t="plan.lifetime">Lifetime</h3><p data-t="plan.once">Pay once, yours forever</p></div><div class="pr">$79.99<small data-t="plan.oneTime">one time</small></div></div>
+        <div class="freeline" data-t="prem.free"><b>Always free:</b> prayer times with Azan, Qibla, Tasbeeh, Duas and the Quran with translation. No ads on any plan.</div>
+        <p class="fine" data-t="prem.fine">US prices shown; the App Store shows your local price. Subscriptions renew automatically unless cancelled at least 24 hours before the period ends. <a href="terms.html" data-t="foot.terms">Terms of Use</a> · <a href="privacy.html" data-t="foot.privacy">Privacy Policy</a></p>
       </div>
     </div>
   </div>
@@ -505,7 +523,7 @@ footer a{text-decoration:none;color:var(--soft)}footer a:hover{color:var(--ink)}
 
 <section class="band" id="faq">
   <div class="wrap faq">
-    <div><h2>Questions, answered.</h2><p class="lead" style="margin-top:20px">Still curious? Download Hidayah and explore. The essentials are free.</p></div>
+    <div><h2 data-t="faq.h2">Questions, answered.</h2><p class="lead" style="margin-top:20px" data-t="faq.lead">Still curious? Download Hidayah and explore. The essentials are free.</p></div>
     <div id="faqs"></div>
   </div>
 </section>
@@ -516,12 +534,12 @@ footer a{text-decoration:none;color:var(--soft)}footer a:hover{color:var(--ink)}
     <img class="float o2 f2" src="assets/3d-tasbeeh.webp" alt="" aria-hidden="true">
     <img class="float o3 f3" src="assets/3d-qibla.webp" alt="" aria-hidden="true">
     <img class="float o4 f4" src="assets/3d-umrah.webp" alt="" aria-hidden="true">
-    <img class="icon" src="assets/icon.webp" alt="Hidayah app icon" width="110" height="110">
-    <h2>Begin with Bismillah.</h2>
-    <p class="lead">Download Hidayah and let the Quran light every day.</p>
-    <a class="store" href="https://apps.apple.com/app/id6771751354" aria-label="Download Hidayah on the App Store">
+    <img class="icon" src="assets/icon.webp" alt="Hidayah app icon" data-talt="final.alt" width="110" height="110">
+    <h2 data-t="final.h2">Begin with Bismillah.</h2>
+    <p class="lead" data-t="final.lead">Download Hidayah and let the Quran light every day.</p>
+    <a class="store" href="https://apps.apple.com/app/id6771751354" aria-label="Download Hidayah on the App Store" data-ta="store.aria">
       <svg class="apple" viewBox="0 0 24 24" aria-hidden="true"><path d="M16.37 12.6c-.02-2.2 1.8-3.26 1.88-3.31-1.03-1.5-2.62-1.7-3.18-1.72-1.35-.14-2.64.8-3.33.8-.69 0-1.74-.78-2.87-.76-1.47.02-2.83.86-3.6 2.18-1.54 2.66-.39 6.6 1.1 8.76.73 1.06 1.6 2.24 2.73 2.2 1.1-.05 1.51-.71 2.84-.71 1.32 0 1.7.71 2.86.69 1.18-.02 1.93-1.07 2.65-2.13.84-1.22 1.18-2.41 1.2-2.47-.03-.01-2.3-.88-2.32-3.5zM14.2 6.1c.6-.73 1.01-1.75.9-2.76-.87.04-1.92.58-2.54 1.31-.56.64-1.05 1.67-.92 2.66.97.07 1.96-.49 2.56-1.21z"/></svg>
-      <span class="t"><small>Download on the</small><b>App Store</b></span>
+      <span class="t"><small data-t="store.small">Download on the</small><b>App Store</b></span>
       <span class="go"><svg viewBox="0 0 24 24"><path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="#0b0c10" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
     </a>
   </div>
@@ -531,19 +549,45 @@ footer a{text-decoration:none;color:var(--soft)}footer a:hover{color:var(--ink)}
   <div class="wrap">
     <a class="brand" href="#top"><img src="assets/icon.webp" alt="" width="34" height="34">Hidayah Quran Majeed</a>
     <div class="fl">
-      <a href="privacy.html">Privacy Policy</a>
-      <a href="terms.html">Terms of Use</a>
-      <a href="#faq">FAQ</a>
+      <a href="privacy.html" data-t="foot.privacy">Privacy Policy</a>
+      <a href="terms.html" data-t="foot.terms">Terms of Use</a>
+      <a href="#faq" data-t="nav.faq">FAQ</a>
       <a href="https://apps.apple.com/app/id6771751354">App Store</a>
     </div>
     <span>© 2027 Hidayah</span>
   </div>
 </footer>
 
+<script src="assets/i18n.js"></script>
 <script>
 {
   const $ = id => document.getElementById(id);
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* language: ?lang= link, then saved choice, then the browser's language */
+  const LANGS = [['en','English'],['ar','العربية'],['zh','简体中文'],['nl','Nederlands'],['fr','Français'],['de','Deutsch'],['it','Italiano'],['ja','日本語'],['ko','한국어'],['pt','Português'],['ru','Русский'],['es','Español']];
+  const HTML_LANG = {zh:'zh-Hans'};
+  const pick = c => { c = (c || '').toLowerCase(); const k = c.split(/[-_]/)[0]; return I18N[k] ? k : null; };
+  let L = pick(new URLSearchParams(location.search).get('lang'));
+  try { L = L || pick(localStorage.getItem('hidayah.lang')); } catch (e) {}
+  L = L || (navigator.languages || [navigator.language]).map(pick).find(Boolean) || 'en';
+  const T = (k, v) => String((I18N[L] && I18N[L][k]) ?? I18N.en[k] ?? k).replace(/\{(\w+)\}/g, (_, x) => v && v[x] != null ? v[x] : '');
+  document.documentElement.lang = HTML_LANG[L] || L;
+  document.documentElement.dir = L === 'ar' ? 'rtl' : 'ltr';
+  if (L !== 'en') {
+    document.title = T('meta.title');
+    document.querySelectorAll('[data-t]').forEach(el => { el.innerHTML = T(el.dataset.t); });
+    document.querySelectorAll('[data-ta]').forEach(el => el.setAttribute('aria-label', T(el.dataset.ta)));
+    document.querySelectorAll('[data-talt]').forEach(el => el.setAttribute('alt', T(el.dataset.talt)));
+  }
+  const sel = $('langsel');
+  const small = matchMedia('(max-width:560px)').matches;
+  sel.innerHTML = LANGS.map(([c, n]) => `<option value="${c}"${c === L ? ' selected' : ''}>${small ? c.toUpperCase() : n}</option>`).join('');
+  sel.addEventListener('change', () => {
+    try { localStorage.setItem('hidayah.lang', sel.value); } catch (e) {}
+    const u = new URL(location.href); if (sel.value === 'en') u.searchParams.delete('lang'); else u.searchParams.set('lang', sel.value);
+    location.replace(u.toString());
+  });
 
   /* dot-matrix digits, as on the app's prayer card */
   const G = {'0':['01110','10001','10011','10101','11001','10001','01110'],'1':['00100','01100','00100','00100','00100','00100','01110'],'2':['01110','10001','00001','00010','00100','01000','11111'],'3':['11110','00001','00001','01110','00001','00001','11110'],'4':['00010','00110','01010','10010','11111','00010','00010'],'5':['11111','10000','11110','00001','00001','10001','01110'],'6':['00110','01000','10000','11110','10001','10001','01110'],'7':['11111','00001','00010','00100','01000','01000','01000'],'8':['01110','10001','10001','01110','10001','10001','01110'],'9':['01110','10001','10001','01111','00001','00010','01100'],':':['0','0','1','0','1','0','0']};
@@ -553,12 +597,12 @@ footer a{text-decoration:none;color:var(--soft)}footer a:hover{color:var(--ink)}
 
   /* live prayer sky, using the app's palettes */
   const prayers = [
-    ['Fajr','الفجر','5:39','AM','p-night','in 8h 54m',0.03,true],
-    ['Sunrise','الشروق','6:58','AM','p-dawn','in 1h 19m',0.12,false],
-    ['Dhuhr','الظهر','12:24','PM','p-lime','in 5h 26m',0.5,false],
-    ['Asr','العصر','4:14','PM','p-lagoon','in 3h 50m',0.76,false],
-    ['Maghrib','المغرب','5:49','PM','p-sunset','in 1h 35m',0.95,false],
-    ['Isha','العشاء','7:08','PM','p-rose','in 1h 19m',0.35,true]
+    [T('p.fajr'),'الفجر','5:39','AM','p-night',T('sky.in',{t:'\u20688h 54m\u2069'}),0.03,true],
+    [T('p.sunrise'),'الشروق','6:58','AM','p-dawn',T('sky.in',{t:'\u20681h 19m\u2069'}),0.12,false],
+    [T('p.dhuhr'),'الظهر','12:24','PM','p-lime',T('sky.in',{t:'\u20685h 26m\u2069'}),0.5,false],
+    [T('p.asr'),'العصر','4:14','PM','p-lagoon',T('sky.in',{t:'\u20683h 50m\u2069'}),0.76,false],
+    [T('p.maghrib'),'المغرب','5:49','PM','p-sunset',T('sky.in',{t:'\u20681h 35m\u2069'}),0.95,false],
+    [T('p.isha'),'العشاء','7:08','PM','p-rose',T('sky.in',{t:'\u20681h 19m\u2069'}),0.35,true]
   ];
   const card = $('skycard');
   $('tl').innerHTML = prayers.map((p, i) => `<button type="button" aria-pressed="${i === 0}" data-i="${i}"><b>${p[0]}</b><span class="dot"></span><em>${p[2]}</em></button>`).join('');
@@ -582,12 +626,12 @@ footer a{text-decoration:none;color:var(--soft)}footer a:hover{color:var(--ink)}
   if (!reduce) auto = setInterval(() => { cur = (cur + 1) % prayers.length; setSky(cur); }, 3200);
 
   /* word by word */
-  const words = [['بِسْمِ','In (the) name'],['اللَّهِ','(of) Allah'],['الرَّحْمَٰنِ','the Most Gracious'],['الرَّحِيمِ','the Most Merciful']];
+  const words = [['بِسْمِ',T('w.1')],['اللَّهِ',T('w.2')],['الرَّحْمَٰنِ',T('w.3')],['الرَّحِيمِ',T('w.4')]];
   $('wbw').innerHTML = words.map((w, i) => `<button type="button" aria-pressed="false" data-i="${i}"><span class="arw" lang="ar">${w[0]}</span><small>${w[1]}</small></button>`).join('');
   $('wbw').addEventListener('click', e => {
     const b = e.target.closest('button'); if (!b) return; const w = words[+b.dataset.i];
     document.querySelectorAll('#wbw button').forEach(x => x.setAttribute('aria-pressed', String(x === b)));
-    const out = $('wbwout'); out.textContent = ''; const bb = document.createElement('b'); bb.lang = 'ar'; bb.textContent = w[0]; out.append(bb, ' means ', w[1]);
+    const out = $('wbwout'); out.textContent = ''; const bb = document.createElement('b'); bb.lang = 'ar'; bb.textContent = w[0]; const parts = T('quran.means').split('{w}'); out.append(parts[0], bb, (parts[1] || '').replace('{m}', w[1]));
   });
 
   /* tasbeeh */
@@ -595,7 +639,7 @@ footer a{text-decoration:none;color:var(--soft)}footer a:hover{color:var(--ink)}
   const drawBeads = () => {
     $('beads').innerHTML = `<circle cx="100" cy="100" r="64" fill="rgba(255,255,255,.18)" stroke="rgba(255,255,255,.55)"/>` + Array.from({length: N}, (_, i) => { const a = (i / N) * Math.PI * 2 - Math.PI / 2; const x = 100 + 87 * Math.cos(a), y = 100 + 87 * Math.sin(a); return `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${i < n ? 6.8 : 5}" fill="${i < n ? '#d4f23f' : 'rgba(255,255,255,.55)'}"/>`; }).join('');
     dots($('count'), String(n));
-    $('tsbnote').textContent = n >= N ? 'Alhamdulillah · 33 complete' : `Glory be to Allah · ${n} of ${N}`;
+    $('tsbnote').textContent = n >= N ? T('tsb.done') : T('tsb.meaning') + ' · ' + T('tsb.of', {n, N});
   };
   const tick = () => { n = n >= N ? 0 : n + 1; try { if (navigator.vibrate) navigator.vibrate(12); } catch (e) {} drawBeads(); };
   $('ring').addEventListener('click', tick); $('tap').addEventListener('click', tick);
@@ -607,24 +651,13 @@ footer a{text-decoration:none;color:var(--soft)}footer a:hover{color:var(--ink)}
 
   /* explore grid, styled like the app's Learn tab */
   const arrow = '<svg viewBox="0 0 24 24"><path d="M7 17L17 7M9 7h8v8" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
-  const cards = [
-    ['duas','Hadith library','Bukhari, Muslim and the six books, in Arabic, English and Urdu.','big'],
-    ['qibla','Qibla compass','Find the Kaaba from anywhere.'],
-    ['halal','Nearby & halal','Mosques and halal food near you.'],
-    ['live','Makkah & Madinah live','Official live broadcasts.'],
-    ['qaida','Kids Qaida','Letters step by step, with stars. Premium.'],
-    ['wazu','Prayer & Wudu guides','Step by step, for beginners and kids.'],
-    ['cards','Greeting cards','Eid and Ramadan cards to share.'],
-    ['umrah','Hajj & Umrah','Every ritual in order, with its Duas.'],
-    ['namaz','Asaan mode','Large text and a simple Home for elders.'],
-    ['prayer','Ramadan 30','One Juz and a good deed a day, to a Khatam by Eid, with the last ten nights marked.','big']
-  ];
+  const cards = ['duas','qibla','halal','live','qaida','wazu','cards','umrah','namaz','prayer'].map(k => [k, T('c.' + k + '.h'), T('c.' + k + '.p'), k === 'duas' || k === 'prayer' ? 'big' : '']);
   $('explore-grid').innerHTML = cards.map(c => `<div class="card ${c[3] || ''}"><img src="assets/3d-${c[0]}.webp" alt="" loading="lazy"><div><h3>${c[1]}</h3><p>${c[2]}</p></div></div>`).join('');
 
   /* gallery */
-  const shots = [['home','Home with the live prayer sky'],['reader','Word-by-word Quran'],['prayer','Prayer times'],['azaan','Azaan check'],['coach','AI recitation coach'],['hadith','Hadith library'],['tasbeeh','Tasbeeh'],['family','Family Circle'],['ramadan','Ramadan 30'],['qibla','Qibla compass'],['learn','Learn & explore'],['settings','Settings & Asaan mode']];
+  const shots = ['home','reader','prayer','azaan','coach','hadith','tasbeeh','family','ramadan','qibla','learn','settings'].map(k => [k, T('s.' + k)]);
   const rail = $('rail');
-  rail.innerHTML = shots.map(s => `<figure><div class="iphone"><img src="assets/${s[0]}.webp" alt="${s[1]} screen" loading="lazy"></div><figcaption>${s[1]}</figcaption></figure>`).join('');
+  rail.innerHTML = shots.map(s => `<figure><div class="iphone"><img src="assets/${s[0]}.webp" alt="${T('s.screen', {s: s[1]})}" loading="lazy"></div><figcaption>${s[1]}</figcaption></figure>`).join('');
   const step = d => { const f = rail.querySelector('figure'); const w = f ? f.getBoundingClientRect().width + 26 : 260; rail.scrollBy({left: d * w * 2, behavior: reduce ? 'auto' : 'smooth'}); };
   $('prev').addEventListener('click', () => step(-1)); $('next').addEventListener('click', () => step(1));
   rail.addEventListener('keydown', e => { if (e.key === 'ArrowRight') { e.preventDefault(); step(1); } if (e.key === 'ArrowLeft') { e.preventDefault(); step(-1); } });
@@ -637,15 +670,7 @@ footer a{text-decoration:none;color:var(--soft)}footer a:hover{color:var(--ink)}
   if (!reduce) setInterval(() => { li = (li + 1) % langs.length; showLang(li); }, 2200);
 
   /* faq */
-  const faqs = [
-    ['Is Hidayah free?','Yes. Prayer times with Azan, the Qibla compass, Tasbeeh, Duas and the Quran with translation are free, with no ads. Premium is optional and adds offline Quran audio, Hadith listening, the recitation coach, Kids Qaida, reports and iCloud sync, with a 7-day free trial on the yearly plan.'],
-    ['Does it work without the internet?','Prayer times, Tasbeeh and Qibla work offline, and you can download Hadith collections to read without a connection. With Premium you can also download the full Quran recitation.'],
-    ['How accurate are the prayer times?','Times are calculated for your exact location, and you can choose your calculation method and fine-tune each prayer in Settings. Azaan check makes sure the Azan actually reaches you.'],
-    ['Which translations are included?','The Quran comes with word-by-word meanings and Urdu and English translations. The app itself is available in 12 languages.'],
-    ['Is my data private?','Yes. There are no ads and no third-party tracking, and no account is needed. Your progress stays on your device; Premium can sync it through your own iCloud.'],
-    ['Which devices are supported?','iPhone and iPad with iOS 17 or later, plus Apple Watch, Home and Lock Screen widgets, and Quran audio in CarPlay.'],
-    ['How do I cancel Premium?','Open Settings on your iPhone, tap your name, then Subscriptions, and choose Hidayah. Cancel at least 24 hours before the period ends to avoid renewal.']
-  ];
+  const faqs = [1,2,3,4,5,6,7].map(i => [T('faq.' + i + 'q'), T('faq.' + i + 'a')]);
   $('faqs').innerHTML = faqs.map((f, i) => `<details${i === 0 ? ' open' : ''}><summary>${f[0]}</summary><p>${f[1]}</p></details>`).join('');
 }
 </script>
