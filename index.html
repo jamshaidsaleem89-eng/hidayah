@@ -183,15 +183,12 @@ ul.ticks li::before{content:"";width:24px;height:24px;border-radius:50%;backgrou
 
 /* explore grid like the app */
 .explore{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:52px}
-.card{position:relative;border-radius:30px;background:#fff;padding:22px;min-height:260px;display:flex;flex-direction:column;overflow:hidden;transition:transform .2s;box-shadow:0 0 0 1px var(--line)}
-.card:hover{transform:translateY(-4px)}
-.card img{width:112px;height:112px;margin:-6px 0 0 -8px}
-.card .arw{position:absolute;top:20px;right:20px;width:42px;height:42px;border-radius:50%;background:var(--ink);display:grid;place-items:center}
-.card .arw svg{width:16px;height:16px}
-.card h3{font-size:20px;margin-top:auto}
+.card{position:relative;border-radius:30px;background:#fff;padding:24px 26px 26px;min-height:0;display:flex;flex-direction:column;gap:16px;overflow:hidden;box-shadow:0 0 0 1px var(--line)}
+.card img{width:96px;height:96px;margin:-4px 0 0 -6px}
+.card h3{font-size:21px;margin-top:auto}
 .card p{font-size:14px;color:var(--soft);margin-top:6px}
-.card.big{grid-column:span 2;flex-direction:row;align-items:flex-end;gap:10px}
-.card.big img{width:180px;height:180px;order:2;margin:0 -12px -12px auto}
+.card.big{grid-column:span 2;flex-direction:row;align-items:center;gap:20px}
+.card.big img{width:150px;height:150px;order:2;margin:-10px -6px -10px auto}
 @media(max-width:1000px){.explore{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:520px){.explore{grid-template-columns:minmax(0,1fr)}.card.big{grid-column:auto}.card.big img{width:130px;height:130px}}
 
@@ -622,7 +619,7 @@ footer a{text-decoration:none;color:var(--soft)}footer a:hover{color:var(--ink)}
     ['namaz','Asaan mode','Large text and a simple Home for elders.'],
     ['prayer','Ramadan 30','One Juz and a good deed a day, to a Khatam by Eid, with the last ten nights marked.','big']
   ];
-  $('explore-grid').innerHTML = cards.map(c => `<div class="card ${c[3] || ''}"><img src="assets/3d-${c[0]}.webp" alt="" loading="lazy"><span class="arw">${arrow}</span><div><h3>${c[1]}</h3><p>${c[2]}</p></div></div>`).join('');
+  $('explore-grid').innerHTML = cards.map(c => `<div class="card ${c[3] || ''}"><img src="assets/3d-${c[0]}.webp" alt="" loading="lazy"><div><h3>${c[1]}</h3><p>${c[2]}</p></div></div>`).join('');
 
   /* gallery */
   const shots = [['home','Home with the live prayer sky'],['reader','Word-by-word Quran'],['prayer','Prayer times'],['azaan','Azaan check'],['coach','AI recitation coach'],['hadith','Hadith library'],['tasbeeh','Tasbeeh'],['family','Family Circle'],['ramadan','Ramadan 30'],['qibla','Qibla compass'],['learn','Learn & explore'],['settings','Settings & Asaan mode']];
