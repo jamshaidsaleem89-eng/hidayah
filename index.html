@@ -200,10 +200,10 @@ ul.ticks li::before{content:"";width:24px;height:24px;border-radius:50%;backgrou
 .gal-nav{display:flex;gap:10px}
 .gal-nav button{width:54px;height:54px;border-radius:50%;border:0;background:var(--ink);color:#fff;font-size:20px;cursor:pointer}
 .gal-nav button:first-child{background:var(--paper);color:var(--ink)}
-.rail{display:flex;gap:26px;overflow-x:auto;scroll-snap-type:x mandatory;padding:50px max(4vw,16px) 40px;margin-inline:calc(-1 * max(4vw,16px));scrollbar-width:none}
+.rail{display:flex;gap:26px;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;padding:60px max(4vw,16px) 90px;margin:0 calc(-1 * max(4vw,16px)) -50px;scrollbar-width:none}
 .rail::-webkit-scrollbar{display:none}
 .rail figure{flex:none;margin:0;scroll-snap-align:center;display:grid;justify-items:center}
-.rail .iphone{--w:clamp(200px,19vw,240px)}
+.rail .iphone{--w:clamp(200px,19vw,240px);box-shadow:0 0 0 1px rgba(0,0,0,.08) inset,0 0 0 calc(var(--w)*.012) #0b0c10 inset,0 28px 40px -22px rgba(11,40,20,.42),0 10px 18px -10px rgba(11,12,16,.25)}
 .rail figcaption{margin-top:18px;font-size:15px;color:var(--soft)}
 
 /* languages like onboarding */
