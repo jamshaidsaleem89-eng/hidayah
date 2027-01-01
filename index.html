@@ -8,228 +8,252 @@
 <link rel="icon" href="assets/favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;400;600&family=Inter:wght@400;500;600&family=Amiri:wght@400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;500;700&family=Inter:wght@400;500;600&family=Amiri:wght@400&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;
---bg:light-dark(#ffffff,#0a0f0b);--ink:light-dark(#0b0c10,#f2f5ef);--soft:light-dark(#4a5048,#b8c0b4);
---lime:#d4f23f;--green:#1fbf5b;--deep:#0e9f6e;--panel:light-dark(#f3f8ee,#121a14);--line:light-dark(#e3eadc,#223024);
---night1:#27348b;--night2:#6d3fc9;--sun1:#ff7a3d;--sun2:#ff5e8a;--teal:#14a6a0}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root{color-scheme:dark;
+--bg:#050807;--bg2:#0a100d;--ink:#f3f6f1;--soft:#a5afa6;--dim:#6f7a72;--line:rgba(255,255,255,.09);
+--lime:#d4f23f;--green:#1fbf5b;--deep:#0e9f6e;--glass:rgba(255,255,255,.06)}
 *{box-sizing:border-box;min-width:0}
-html{scroll-behavior:smooth;scroll-padding-top:72px}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,-apple-system,sans-serif;overflow-x:clip}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,-apple-system,sans-serif;overflow-x:clip;color-scheme:dark}
 img{max-width:100%;display:block}
 a{color:inherit}
-h1,h2,h3{font-family:"Inter Tight",Inter,system-ui,sans-serif;font-weight:300;line-height:1.05;margin:0;letter-spacing:-.02em}
-h1{font-size:clamp(40px,6.4vw,76px)}
-h2{font-size:clamp(32px,4.6vw,52px)}
-h3{font-size:22px;font-weight:400;letter-spacing:-.01em}
+h1,h2,h3{font-family:"Inter Tight",Inter,system-ui,sans-serif;margin:0;letter-spacing:-.035em;line-height:1.02}
+h1{font-size:clamp(44px,6.8vw,96px);font-weight:700}
+h2{font-size:clamp(36px,5.4vw,72px);font-weight:700}
+h3{font-size:21px;font-weight:500;letter-spacing:-.015em;line-height:1.2}
+h1 .thin,h2 .thin{font-weight:300;color:var(--soft)}
 p{margin:0}
-.band{padding-block:clamp(48px,7vw,104px);padding-inline:max(5vw,16px)}
-.wrap{max-width:1240px;margin-inline:auto}
-.lead{font-size:clamp(17px,1.6vw,20px);color:var(--soft);max-width:36em}
+.band{padding-block:clamp(64px,10vw,150px);padding-inline:max(5vw,16px);position:relative}
+.wrap{max-width:1240px;margin-inline:auto;position:relative}
+.lead{font-size:clamp(17px,1.5vw,20px);color:var(--soft);max-width:34em}
+:focus-visible{outline:3px solid var(--lime);outline-offset:3px;border-radius:10px}
 
 /* nav */
-nav{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 82%,transparent);backdrop-filter:saturate(1.4) blur(14px);-webkit-backdrop-filter:saturate(1.4) blur(14px);border-bottom:1px solid var(--line)}
-nav .wrap{display:flex;align-items:center;gap:24px;padding:12px max(5vw,16px);max-width:none}
-.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:600;font-size:17px}
-.brand img{width:34px;height:34px;border-radius:9px}
-.links{display:flex;gap:22px;margin-inline-start:auto;font-size:15px}
+.top{position:fixed;inset:14px max(3vw,12px) auto;z-index:30;display:flex;align-items:center;gap:20px;padding:10px 10px 10px 16px;border-radius:22px;background:rgba(10,16,13,.62);backdrop-filter:blur(18px) saturate(1.4);-webkit-backdrop-filter:blur(18px) saturate(1.4);border:1px solid var(--line);max-width:1240px;margin-inline:auto}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:600;font-size:16px;font-family:"Inter Tight",Inter,sans-serif}
+.brand img{width:32px;height:32px;border-radius:9px}
+.links{display:flex;gap:24px;margin-inline-start:auto;font-size:14px}
 .links a{text-decoration:none;color:var(--soft)}
 .links a:hover{color:var(--ink)}
-@media(max-width:820px){.links{display:none}nav .cta{margin-inline-start:auto}}
+.pill{background:var(--lime);color:#0b0c10;text-decoration:none;border-radius:14px;padding:11px 18px;font-weight:600;font-size:14px;white-space:nowrap}
+@media(max-width:860px){.links{display:none}.top .pill{margin-inline-start:auto}}
 
-/* buttons */
-.store{display:inline-flex;align-items:center;gap:12px;background:#0b0c10;color:#fff;text-decoration:none;border-radius:16px;padding:12px 22px 12px 18px;min-height:56px;transition:transform .15s}
+/* store button */
+.store{display:inline-flex;align-items:center;gap:12px;background:#fff;color:#0b0c10;text-decoration:none;border-radius:18px;padding:12px 24px 12px 20px;min-height:60px;transition:transform .2s}
 .store:hover{transform:translateY(-2px)}
-.store svg{width:26px;height:26px;fill:#fff}
-.store small{display:block;font-size:12px;opacity:.8;line-height:1.1}
+.store svg{width:26px;height:26px;fill:#0b0c10}
+.store small{display:block;font-size:12px;opacity:.7;line-height:1.1}
 .store b{display:block;font-size:19px;font-weight:600;line-height:1.15}
-.cta{background:var(--ink);color:var(--bg);text-decoration:none;border-radius:999px;padding:10px 18px;font-weight:600;font-size:14px}
-:focus-visible{outline:3px solid var(--green);outline-offset:3px;border-radius:8px}
+.ghost{display:inline-flex;align-items:center;gap:8px;min-height:60px;padding:0 22px;border-radius:18px;border:1px solid var(--line);text-decoration:none;font-weight:500;color:var(--ink);background:var(--glass)}
+
+/* iPhone: full screen, never cropped */
+.iphone{--w:300px;width:var(--w);aspect-ratio:1320/2868;position:relative;border-radius:calc(var(--w)*.165);padding:calc(var(--w)*.032);
+background:linear-gradient(145deg,#4a4f4c 0%,#1b1e1c 28%,#0c0e0d 55%,#2a2e2b 85%,#575c58 100%);
+box-shadow:0 0 0 1px rgba(255,255,255,.12) inset,0 0 0 calc(var(--w)*.006) #000 inset,0 60px 120px -40px rgba(0,0,0,.9),0 30px 60px -30px rgba(0,0,0,.8)}
+.iphone::before{content:"";position:absolute;right:calc(var(--w)*-.012);top:28%;width:calc(var(--w)*.014);height:13%;border-radius:2px;background:linear-gradient(90deg,#3a3e3b,#151716)}
+.iphone::after{content:"";position:absolute;left:calc(var(--w)*-.012);top:21%;width:calc(var(--w)*.014);height:7%;border-radius:2px;background:linear-gradient(270deg,#3a3e3b,#151716);box-shadow:0 calc(var(--w)*.2) 0 #2a2d2b}
+.iphone img{width:100%;height:100%;object-fit:contain;border-radius:calc(var(--w)*.135);background:#000}
+.iphone .shine{position:absolute;inset:calc(var(--w)*.032);border-radius:calc(var(--w)*.135);background:linear-gradient(115deg,rgba(255,255,255,.14) 0%,transparent 22%,transparent 70%,rgba(255,255,255,.05) 100%);pointer-events:none}
+
+/* stage = phone + glow + floor */
+.stage,.duo{position:relative;display:grid;place-items:center;padding-block:40px 60px}
+.glow{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:min(130%,820px);aspect-ratio:1;border-radius:50%;background:radial-gradient(closest-side,var(--g1) 0%,var(--g2) 32%,transparent 70%);z-index:0;pointer-events:none}
+.floor{position:absolute;bottom:22px;left:50%;transform:translateX(-50%);width:min(75%,440px);height:46px;border-radius:50%;background:radial-gradient(closest-side,rgba(0,0,0,.85),transparent);z-index:0}
+.stage > .iphone,.duo .pair{z-index:1;position:relative}
+.chip{position:absolute;z-index:2;display:flex;align-items:center;gap:12px;padding:12px 16px;border-radius:18px;background:rgba(18,24,21,.62);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border:1px solid rgba(255,255,255,.12);box-shadow:0 20px 40px -20px rgba(0,0,0,.8);font-size:14px;line-height:1.25;white-space:nowrap;text-align:start}
+.chip b{display:block;font-family:"Inter Tight",Inter,sans-serif;font-size:20px;font-weight:500;letter-spacing:-.02em}
+.chip span{color:var(--soft)}
+.chip i{width:34px;height:34px;border-radius:11px;flex:none;display:grid;place-items:center;font-style:normal}
+.chip svg{width:18px;height:18px}
 
 /* hero */
-.hero{background:radial-gradient(120% 90% at 90% 0%,var(--lime) 0%,transparent 55%),radial-gradient(90% 80% at 0% 70%,#12a37a 0%,transparent 60%),linear-gradient(160deg,#1fbf5b,#0e9f6e);color:#fff;overflow:hidden;padding-bottom:0}
-.hero .wrap{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(24px,4vw,64px);align-items:center}
-.hero h1{font-weight:300;color:#fff}
-.hero .lead{color:rgba(255,255,255,.9);margin-top:22px}
-.hero .actions{display:flex;flex-wrap:wrap;gap:14px;align-items:center;margin-top:34px}
-.hero .note{font-size:14px;color:rgba(255,255,255,.85)}
-.facts{display:flex;flex-wrap:wrap;gap:10px;margin-top:34px}
-.facts span{background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.3);border-radius:999px;padding:7px 14px;font-size:14px;font-weight:500}
-.stage{position:relative;height:clamp(520px,58vw,720px)}
-.phone{position:absolute;width:clamp(220px,25vw,320px);aspect-ratio:600/1304;border-radius:clamp(34px,4vw,48px);background:#0b0c10;padding:clamp(7px,.8vw,10px);box-shadow:0 40px 80px -30px rgba(0,0,0,.55),0 0 0 1px rgba(255,255,255,.08) inset}
-.phone img{width:100%;height:100%;object-fit:cover;border-radius:clamp(27px,3.2vw,39px)}
-.stage .p1{left:50%;top:40px;transform:translateX(-62%) rotate(-4deg);z-index:2}
-.stage .p2{left:50%;top:110px;transform:translateX(10%) rotate(5deg);opacity:.96}
-@media(max-width:860px){.hero .wrap{grid-template-columns:minmax(0,1fr)}.stage{height:clamp(440px,120vw,620px)}.stage .p1{transform:translateX(-78%) rotate(-4deg)}.stage .p2{transform:translateX(-14%) rotate(5deg)}}
+.hero{padding-top:clamp(110px,11vw,140px);text-align:center;overflow:hidden;background:radial-gradient(80% 60% at 50% 0%,rgba(31,191,91,.16),transparent 70%),var(--bg)}
+.hero .tag{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);background:var(--glass);border-radius:999px;padding:7px 14px;font-size:14px;color:var(--soft);margin-bottom:26px}
+.hero .tag em{font-style:normal;color:var(--lime)}
+.hero .lead{margin:20px auto 0;text-align:center}
+.hero .actions{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:28px}
+.hero .stage{margin-top:clamp(20px,3vw,40px);--g1:rgba(212,242,63,.55);--g2:rgba(31,191,91,.28)}
+.hero .stage > .iphone{--w:clamp(240px,27vw,340px)}
+.hero .side{position:absolute;z-index:0;opacity:.85}
+.hero .side .iphone{--w:clamp(180px,19vw,250px)}
+.hero .sl{left:calc(50% - clamp(310px,33vw,440px));top:130px;transform:rotate(-8deg)}
+.hero .sr{right:calc(50% - clamp(310px,33vw,440px));top:130px;transform:rotate(8deg)}
+@media(max-width:760px){.hero .side{display:none}}
+.c1{left:calc(50% - clamp(360px,34vw,480px));top:52%}
+.c2{right:calc(50% - clamp(350px,33vw,470px));top:22%}
+.c3{right:calc(50% - clamp(340px,32vw,450px));top:76%}
+@media(max-width:1100px){.hero .chip{display:none}}
 
-/* strip */
-.strip{background:#0b0c10;color:#fff;padding-block:22px}
-.strip .wrap{display:flex;flex-wrap:wrap;gap:12px 36px;justify-content:center;font-size:15px}
-.strip b{color:var(--lime);font-weight:600}
+/* marquee */
+.marq{border-block:1px solid var(--line);overflow:hidden;background:var(--bg2)}
+.marq .row{display:flex;width:max-content;padding-block:22px;animation:slide 40s linear infinite;font-family:"Inter Tight",Inter,sans-serif;font-size:clamp(20px,2.4vw,30px);font-weight:300;color:var(--soft)}
+.marq .row span{display:flex;align-items:center;gap:48px;padding-inline-end:48px}
+.marq .row span::after{content:"";width:8px;height:8px;border-radius:50%;background:var(--lime)}
+@keyframes slide{to{transform:translateX(-50%)}}
 
-/* feature bands */
-.feat .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,6vw,96px);align-items:center}
+/* feature sections */
+.feat .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,6vw,100px);align-items:center}
 .feat.flip .copy{order:2}
-.feat .copy .lead{margin-top:18px}
-.kicker{display:inline-block;font-weight:600;font-size:15px;margin-bottom:16px}
-ul.ticks{list-style:none;padding:0;margin:26px 0 0;display:grid;gap:12px}
-ul.ticks li{display:grid;grid-template-columns:24px minmax(0,1fr);gap:12px;align-items:start}
-ul.ticks li::before{content:"";width:22px;height:22px;margin-top:2px;border-radius:50%;background:var(--tick,var(--green)) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6 12.5l4 4 8-9' fill='none' stroke='%230b0c10' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/16px no-repeat}
-.pair{position:relative;height:clamp(520px,58vw,720px)}
-.pair .phone{top:0}
-.pair .a{left:6%;transform:rotate(-3deg);z-index:2}
-.pair .b{right:6%;top:60px;transform:rotate(3deg)}
-.solo{display:flex;justify-content:center}
-.solo .phone{position:relative;transform:rotate(2deg)}
-@media(max-width:860px){.feat .wrap{grid-template-columns:minmax(0,1fr)}.feat.flip .copy{order:0}.pair{height:clamp(420px,115vw,600px)}.pair .a{left:2%}.pair .b{right:2%}}
+.feat .copy h2{margin-top:10px}
+.feat .copy .lead{margin-top:22px}
+.kick{display:inline-flex;align-items:center;gap:10px;font-size:14px;font-weight:600;color:var(--k,var(--lime))}
+.kick::before{content:"";width:22px;height:2px;border-radius:2px;background:currentColor}
+.feat .stage > .iphone{--w:clamp(240px,24vw,310px)}
+ul.ticks{list-style:none;padding:0;margin:30px 0 0;display:grid;gap:14px}
+ul.ticks li{display:grid;grid-template-columns:22px minmax(0,1fr);gap:14px;color:#dfe5dd}
+ul.ticks li::before{content:"";width:20px;height:20px;margin-top:3px;border-radius:50%;background:var(--k,var(--lime)) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6 12.5l4 4 8-9' fill='none' stroke='%23050807' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/14px no-repeat}
+.pro{display:inline-block;margin-inline-start:6px;font-size:12px;font-weight:600;color:#050807;background:var(--lime);border-radius:6px;padding:1px 7px;vertical-align:1px}
+.duo .pair{display:flex;align-items:flex-end;gap:clamp(12px,2vw,26px)}
+.duo .iphone{--w:clamp(170px,17vw,240px)}
+.duo .pair > :first-child{transform:translateY(-34px)}
+@media(max-width:860px){.feat .wrap{grid-template-columns:minmax(0,1fr)}.feat.flip .copy{order:0}.duo .iphone{--w:clamp(140px,40vw,220px)}}
+@media(max-width:420px){.duo .pair > :last-child{display:none}.duo .iphone{--w:62vw}.duo .pair > :first-child{transform:none}}
 
-.night{background:linear-gradient(170deg,var(--night1),var(--night2));color:#fff}
-.night .lead,.sunset .lead,.teal .lead,.iris .lead{color:rgba(255,255,255,.88)}
-.night .kicker{color:#c9c2ff}.night{--tick:var(--lime)}
-.quran{background:var(--bg)}
-.quran .kicker{color:var(--deep)}
-.sunset{background:linear-gradient(160deg,var(--sun1),var(--sun2));color:#fff;--tick:#fff}
-.sunset .kicker{color:#ffe2cf}
-.lime{background:var(--lime);color:#0b0c10;--tick:#0b0c10}
-.lime .lead{color:#2d3a12}.lime .kicker{color:#0e6f3f}
-.lime ul.ticks li::before{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6 12.5l4 4 8-9' fill='none' stroke='%23d4f23f' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")}
-.teal{background:linear-gradient(160deg,#14a6a0,#0e7f8c);color:#fff;--tick:var(--lime)}
-.teal .kicker{color:#c7fff8}
-.iris{background:linear-gradient(160deg,#7c6cf2,#4b3fc0);color:#fff;--tick:var(--lime)}
-.iris .kicker{color:#ddd8ff}
+.prayer{--k:#b9b3ff;--g1:rgba(122,92,255,.75);--g2:rgba(51,70,201,.32);background:radial-gradient(70% 60% at 80% 40%,rgba(39,52,139,.35),transparent 70%),var(--bg)}
+.quran{--k:var(--lime);--g1:rgba(212,242,63,.5);--g2:rgba(31,191,91,.26)}
+.hadith{--k:#ffb38a;--g1:rgba(255,122,61,.7);--g2:rgba(255,94,138,.3);background:radial-gradient(70% 60% at 80% 50%,rgba(255,94,138,.14),transparent 70%),var(--bg)}
+.tasbeeh{--k:var(--lime);--g1:rgba(184,230,46,.62);--g2:rgba(31,191,91,.3)}
+.family{--k:#7ff0e6;--g1:rgba(28,198,189,.7);--g2:rgba(14,127,140,.32);background:radial-gradient(70% 60% at 80% 50%,rgba(20,166,160,.16),transparent 70%),var(--bg)}
+.ramadan{--k:#c9c2ff;--g1:rgba(139,123,255,.72);--g2:rgba(75,63,192,.32)}
 
-/* more grid */
-.more{background:var(--panel)}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,310px),1fr));gap:18px;margin-top:40px}
-.card{background:var(--bg);border:1px solid var(--line);border-radius:24px;padding:26px}
-.card svg{width:40px;height:40px;margin-bottom:18px}
-.card p{color:var(--soft);margin-top:8px;font-size:15px}
+/* big numbers */
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:28px;overflow:hidden;margin-top:56px}
+.stats div{background:var(--bg);padding:28px 26px}
+.stats b{display:block;font-family:"Inter Tight",Inter,sans-serif;font-size:clamp(38px,4.6vw,60px);font-weight:300;letter-spacing:-.04em;line-height:1}
+.stats span{color:var(--soft);font-size:15px;display:block;margin-top:10px}
+@media(max-width:760px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* bento */
+.bento{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:16px}
+.cell{position:relative;overflow:hidden;border-radius:28px;padding:28px;background:linear-gradient(160deg,rgba(255,255,255,.06),rgba(255,255,255,.02));border:1px solid var(--line);min-height:220px;display:flex;flex-direction:column;justify-content:flex-end}
+.cell::before{content:"";position:absolute;width:240px;height:240px;right:-70px;top:-70px;border-radius:50%;background:radial-gradient(closest-side,var(--c),transparent);opacity:.55}
+.cell .ico{position:absolute;top:26px;left:28px;width:46px;height:46px;border-radius:15px;display:grid;place-items:center;background:var(--c)}
+.cell .ico svg{width:24px;height:24px}
+.cell p{color:var(--soft);margin-top:8px;font-size:15px;position:relative}
+.cell h3{position:relative}
+.cell.wide{grid-column:span 2}
+@media(max-width:900px){.bento{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.bento{grid-template-columns:minmax(0,1fr)}.cell.wide{grid-column:auto}}
 
 /* gallery */
-.gallery{background:#0b0c10;color:#fff;overflow:hidden}
-.gal-head{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:16px}
+.gal-head{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:20px}
 .gal-nav{display:flex;gap:10px}
-.gal-nav button{width:48px;height:48px;border-radius:50%;border:1px solid rgba(255,255,255,.3);background:transparent;color:#fff;font-size:20px;cursor:pointer}
-.gal-nav button:hover{background:rgba(255,255,255,.1)}
-.rail{display:flex;gap:22px;overflow-x:auto;scroll-snap-type:x mandatory;padding:40px max(5vw,16px) 8px;margin-inline:calc(-1 * max(5vw,16px));scrollbar-width:none}
+.gal-nav button{width:52px;height:52px;border-radius:50%;border:1px solid var(--line);background:var(--glass);color:var(--ink);font-size:20px;cursor:pointer}
+.gal-nav button:hover{background:rgba(255,255,255,.12)}
+.rail{display:flex;gap:28px;overflow-x:auto;scroll-snap-type:x mandatory;padding:56px max(5vw,16px) 30px;margin-inline:calc(-1 * max(5vw,16px));scrollbar-width:none}
 .rail::-webkit-scrollbar{display:none}
-.rail figure{flex:none;width:clamp(200px,22vw,260px);margin:0;scroll-snap-align:start}
-.rail .phone{position:relative;width:100%}
-.rail figcaption{margin-top:14px;font-size:15px;color:rgba(255,255,255,.8)}
+.rail figure{flex:none;margin:0;scroll-snap-align:center;display:grid;justify-items:center}
+.rail .iphone{--w:clamp(200px,20vw,250px)}
+.rail figcaption{margin-top:20px;font-size:15px;color:var(--soft)}
 
 /* languages */
-.langs{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,170px),1fr));gap:12px;margin-top:40px}
-.langs div{border:1px solid var(--line);border-radius:18px;padding:16px 18px;background:var(--bg)}
-.langs b{display:block;font-size:20px;font-weight:500;font-family:"Inter Tight",Inter,sans-serif}
-.langs span{font-size:14px;color:var(--soft)}
-.langs .ar b{font-family:Amiri,serif;font-size:24px}
+.langs{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,180px),1fr));gap:12px;margin-top:48px}
+.langs div{border:1px solid var(--line);border-radius:20px;padding:18px 20px;background:var(--glass)}
+.langs b{display:block;font-size:22px;font-weight:500;font-family:"Inter Tight",Inter,sans-serif}
+.langs span{font-size:14px;color:var(--dim)}
+.langs .ar b{font-family:Amiri,serif;font-size:26px}
 
 /* privacy */
-.privacy{background:#0b0c10;color:#fff}
-.privacy .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:clamp(32px,6vw,96px);align-items:center}
-.privacy .lead{color:rgba(255,255,255,.8)}
-.promises{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
-.promises div{border:1px solid rgba(255,255,255,.16);border-radius:22px;padding:22px}
-.promises b{display:block;font-family:"Inter Tight",Inter,sans-serif;font-weight:300;font-size:clamp(26px,3vw,36px);color:var(--lime)}
-.promises span{font-size:15px;color:rgba(255,255,255,.78)}
-@media(max-width:860px){.privacy .wrap{grid-template-columns:minmax(0,1fr)}}
+.privacy{background:radial-gradient(60% 80% at 50% 100%,rgba(212,242,63,.12),transparent 70%),var(--bg2);text-align:center}
+.privacy .lead{margin:22px auto 0;text-align:center}
+.promises{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:52px;text-align:start}
+.promises div{border:1px solid var(--line);border-radius:24px;padding:24px;background:var(--glass)}
+.promises b{display:block;font-family:"Inter Tight",Inter,sans-serif;font-weight:500;font-size:24px;color:var(--lime);letter-spacing:-.02em}
+.promises span{display:block;margin-top:8px;font-size:15px;color:var(--soft)}
+.privacy .more{margin-top:30px;font-size:15px;color:var(--soft)}
+@media(max-width:900px){.promises{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:480px){.promises{grid-template-columns:minmax(0,1fr)}}
 
 /* pricing */
-.plans{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:18px;margin-top:44px;align-items:stretch}
-.plan{border:1px solid var(--line);border-radius:28px;padding:30px;background:var(--bg);display:flex;flex-direction:column;gap:6px;position:relative}
-.plan.best{border:2px solid var(--ink)}
-.plan .tag{position:absolute;top:-14px;right:22px;background:var(--ink);color:var(--bg);font-size:13px;font-weight:600;padding:5px 12px;border-radius:999px}
-.plan h3{font-size:20px;font-weight:500}
-.price{font-family:"Inter Tight",Inter,sans-serif;font-weight:300;font-size:46px;line-height:1.1;margin-top:10px}
-.price small{font-size:16px;color:var(--soft);font-family:Inter,sans-serif}
+.plans{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:40px}
+.plan{border:1px solid var(--line);border-radius:30px;padding:32px;background:var(--glass);display:flex;flex-direction:column;gap:6px;position:relative}
+.plan.best{background:linear-gradient(160deg,rgba(212,242,63,.16),rgba(31,191,91,.06));border-color:rgba(212,242,63,.5)}
+.plan .tag{position:absolute;top:22px;right:22px;background:var(--lime);color:#050807;font-size:13px;font-weight:600;padding:4px 11px;border-radius:999px}
+.plan h3{font-size:19px}
+.price{font-family:"Inter Tight",Inter,sans-serif;font-weight:300;font-size:56px;letter-spacing:-.04em;line-height:1.05;margin-top:14px}
+.price small{font-size:16px;color:var(--soft);font-family:Inter,sans-serif;letter-spacing:0}
 .plan p{color:var(--soft);font-size:15px}
-.save{display:inline-block;background:var(--lime);color:#0b0c10;font-weight:600;font-size:13px;border-radius:999px;padding:3px 10px;margin-inline-start:6px;vertical-align:middle}
-.free{margin-top:26px;border-radius:24px;background:var(--panel);padding:24px 26px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:18px;align-items:center}
+@media(max-width:860px){.plans{grid-template-columns:minmax(0,1fr)}}
+.unlocks{grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:12px 28px;margin-top:34px}
+.free{margin-top:16px;border-radius:24px;border:1px dashed rgba(255,255,255,.18);padding:22px 26px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:20px;align-items:center}
+.free b{font-family:"Inter Tight",Inter,sans-serif;font-size:20px;font-weight:500;color:var(--lime)}
 .free p{color:var(--soft)}
-@media(max-width:720px){.free{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.free{grid-template-columns:minmax(0,1fr)}}
+.fine{margin-top:18px;font-size:14px;color:var(--dim)}
+.fine a,.privacy .more a{color:var(--soft)}
 
 /* faq */
-.faq .wrap{max-width:860px}
-details{border-bottom:1px solid var(--line);padding:6px 0}
-summary{cursor:pointer;list-style:none;font-size:19px;font-weight:500;padding:18px 40px 18px 0;position:relative}
+.faq .wrap{max-width:880px}
+details{border-bottom:1px solid var(--line)}
+summary{cursor:pointer;list-style:none;font-size:19px;font-weight:500;padding:24px 44px 24px 0;position:relative}
 summary::-webkit-details-marker{display:none}
-summary::after{content:"+";position:absolute;right:6px;top:12px;font-size:28px;font-weight:300;transition:transform .2s}
+summary::after{content:"+";position:absolute;right:4px;top:16px;font-size:30px;font-weight:300;color:var(--lime);transition:transform .2s}
 details[open] summary::after{transform:rotate(45deg)}
-details p{color:var(--soft);padding-bottom:20px;max-width:46em}
+details p{color:var(--soft);padding-bottom:24px;max-width:46em}
 
 /* final */
-.final{background:radial-gradient(100% 120% at 100% 0%,var(--lime),transparent 60%),linear-gradient(160deg,#1fbf5b,#0e9f6e);color:#fff;text-align:center}
-.final .wrap{display:grid;justify-items:center;gap:22px}
-.final img{width:96px;height:96px;border-radius:24px;box-shadow:0 20px 40px -16px rgba(0,0,0,.4)}
-.final .lead{color:rgba(255,255,255,.9);margin-inline:auto}
-footer{background:#0b0c10;color:rgba(255,255,255,.7);font-size:14px}
-footer .wrap{display:flex;flex-wrap:wrap;gap:16px 32px;justify-content:space-between;align-items:center}
-footer a{text-decoration:none}footer a:hover{color:#fff}
-footer .fl{display:flex;flex-wrap:wrap;gap:20px}
+.final{text-align:center;overflow:hidden;background:radial-gradient(60% 70% at 50% 100%,rgba(31,191,91,.35),transparent 70%),var(--bg)}
+.final .wrap{display:grid;justify-items:center;gap:24px}
+.final .icon{width:112px;height:112px;border-radius:26px;box-shadow:0 0 0 1px rgba(255,255,255,.12),0 30px 80px -20px rgba(212,242,63,.55)}
+.final .lead{text-align:center}
+footer{border-top:1px solid var(--line);padding:36px max(5vw,16px);font-size:14px;color:var(--dim)}
+footer .wrap{display:flex;flex-wrap:wrap;gap:18px 32px;justify-content:space-between;align-items:center}
+footer .fl{display:flex;flex-wrap:wrap;gap:22px}
+footer a{text-decoration:none;color:var(--soft)}footer a:hover{color:var(--ink)}
 </style>
 </head>
 <body>
 
-<nav>
-  <div class="wrap">
-    <a class="brand" href="#top"><img src="assets/icon.webp" alt="" width="34" height="34">Hidayah</a>
-    <div class="links">
-      <a href="#prayer">Prayer</a><a href="#quran">Quran</a><a href="#family">Family</a><a href="#languages">Languages</a><a href="#premium">Premium</a><a href="#faq">FAQ</a>
-    </div>
-    <a class="cta" href="https://apps.apple.com/app/id6771751354">Download</a>
-  </div>
+<nav class="top" aria-label="Main">
+  <a class="brand" href="#top"><img src="assets/icon.webp" alt="" width="32" height="32">Hidayah</a>
+  <div class="links"><a href="#prayer">Prayer</a><a href="#quran">Quran</a><a href="#family">Family</a><a href="#languages">Languages</a><a href="#premium">Premium</a><a href="#faq">FAQ</a></div>
+  <a class="pill" href="https://apps.apple.com/app/id6771751354">Get the app</a>
 </nav>
 
-<header class="hero band" id="top">
+<header class="band hero" id="top">
   <div class="wrap">
-    <div>
-      <h1>Your daily companion for the Quran</h1>
-      <p class="lead">Read the Quran word by word, pray on time with the Azan, find the Qibla and grow in faith with your family. Calm, ad-free and private.</p>
-      <div class="actions">
-        <a class="store" href="https://apps.apple.com/app/id6771751354" aria-label="Download Hidayah on the App Store">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.37 12.6c-.02-2.2 1.8-3.26 1.88-3.31-1.03-1.5-2.62-1.7-3.18-1.72-1.35-.14-2.64.8-3.33.8-.69 0-1.74-.78-2.87-.76-1.47.02-2.83.86-3.6 2.18-1.54 2.66-.39 6.6 1.1 8.76.73 1.06 1.6 2.24 2.73 2.2 1.1-.05 1.51-.71 2.84-.71 1.32 0 1.7.71 2.86.69 1.18-.02 1.93-1.07 2.65-2.13.84-1.22 1.18-2.41 1.2-2.47-.03-.01-2.3-.88-2.32-3.5zM14.2 6.1c.6-.73 1.01-1.75.9-2.76-.87.04-1.92.58-2.54 1.31-.56.64-1.05 1.67-.92 2.66.97.07 1.96-.49 2.56-1.21z"/></svg>
-          <span><small>Download on the</small><b>App Store</b></span>
-        </a>
-        <span class="note">Free to download · iPhone, iPad & Apple Watch</span>
-      </div>
-      <div class="facts"><span>12 languages</span><span>No ads, ever</span><span>No tracking</span><span>No account needed</span></div>
+    <span class="tag"><em>New</em> Now in 12 languages</span>
+    <h1>Light for every day.<br><span class="thin">The Quran, prayer and dhikr.</span></h1>
+    <p class="lead">Read the Quran word by word, pray on time with the Azan, find the Qibla and grow in faith with your family. Calm, ad-free and private.</p>
+    <div class="actions">
+      <a class="store" href="https://apps.apple.com/app/id6771751354" aria-label="Download Hidayah on the App Store">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.37 12.6c-.02-2.2 1.8-3.26 1.88-3.31-1.03-1.5-2.62-1.7-3.18-1.72-1.35-.14-2.64.8-3.33.8-.69 0-1.74-.78-2.87-.76-1.47.02-2.83.86-3.6 2.18-1.54 2.66-.39 6.6 1.1 8.76.73 1.06 1.6 2.24 2.73 2.2 1.1-.05 1.51-.71 2.84-.71 1.32 0 1.7.71 2.86.69 1.18-.02 1.93-1.07 2.65-2.13.84-1.22 1.18-2.41 1.2-2.47-.03-.01-2.3-.88-2.32-3.5zM14.2 6.1c.6-.73 1.01-1.75.9-2.76-.87.04-1.92.58-2.54 1.31-.56.64-1.05 1.67-.92 2.66.97.07 1.96-.49 2.56-1.21z"/></svg>
+        <span><small>Download on the</small><b>App Store</b></span>
+      </a>
+      <a class="ghost" href="#screens">See the app →</a>
     </div>
-    <div class="stage" aria-hidden="true">
-      <div class="phone p2"><img src="assets/prayer.webp" alt=""></div>
-      <div class="phone p1"><img src="assets/home.webp" alt=""></div>
+
+    <div class="stage">
+      <div class="glow"></div><div class="floor"></div>
+      <div class="side sl" aria-hidden="true"><div class="iphone"><img src="assets/reader.webp" alt=""><span class="shine"></span></div></div>
+      <div class="side sr" aria-hidden="true"><div class="iphone"><img src="assets/tasbeeh.webp" alt=""><span class="shine"></span></div></div>
+      <div class="iphone"><img src="assets/home.webp" alt="Hidayah Home screen with the next prayer, a live sky and today's Quran goal"><span class="shine"></span></div>
+      <div class="chip c1"><i style="background:#27348b"><svg viewBox="0 0 24 24"><path d="M15 4a8 8 0 1 0 5 14A7 7 0 0 1 15 4z" fill="#d4f23f"/></svg></i><div><span>Next prayer</span><b>Fajr · 5:39</b></div></div>
+      <div class="chip c2"><i style="background:#1fbf5b"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="7" fill="none" stroke="#050807" stroke-width="2.6"/><circle cx="12" cy="5" r="2.4" fill="#050807"/></svg></i><div><span>SubhanAllah</span><b>21 of 33</b></div></div>
+      <div class="chip c3"><i style="background:#d4f23f"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="#050807" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg></i><div><span>No ads · No tracking</span><b>Private by design</b></div></div>
     </div>
   </div>
 </header>
 
-<div class="strip">
-  <div class="wrap">
-    <span><b>Quran</b> with word-by-word meanings</span>
-    <span><b>Azan</b> on time, every time</span>
-    <span><b>Qibla</b> from anywhere</span>
-    <span><b>Hadith</b> from the six books</span>
-    <span><b>Family</b> Khatam together</span>
-  </div>
-</div>
+<div class="marq" aria-hidden="true"><div class="row" id="marq"></div></div>
 
-<section class="band feat night" id="prayer">
+<section class="band feat prayer" id="prayer">
   <div class="wrap">
     <div class="copy">
-      <span class="kicker">Prayer times & Azan</span>
-      <h2>A sky that follows every prayer</h2>
-      <p class="lead">Your Home screen changes colour with the day, from the deep blue of Fajr to the warm light of Maghrib, with the sun or moon moving live across a small sky path. You always know what comes next and how long is left.</p>
+      <span class="kick">Prayer times & Azan</span>
+      <h2>A sky that follows every prayer.</h2>
+      <p class="lead">Your Home screen changes colour with the day, from the deep blue of Fajr to the warm light of Maghrib, with the sun or moon moving live along its path.</p>
       <ul class="ticks">
         <li>Accurate prayer times for your exact location, with a live countdown</li>
         <li>Full Azan at every prayer, with a choice of Azan voices</li>
-        <li>Azaan check tests your settings and fixes what could stop the Azan from reaching you</li>
+        <li>Azaan check tests your phone and fixes what could stop the Azan</li>
         <li>Prayer tracker with daily log, statistics and Qada list</li>
       </ul>
     </div>
-    <div class="pair" aria-hidden="true">
-      <div class="phone a"><img src="assets/prayer.webp" alt=""></div>
-      <div class="phone b"><img src="assets/azaan.webp" alt=""></div>
+    <div class="duo" aria-hidden="true"><div class="glow"></div><div class="floor"></div>
+      <div class="pair"><div class="iphone"><img src="assets/prayer.webp" alt=""><span class="shine"></span></div><div class="iphone"><img src="assets/azaan.webp" alt=""><span class="shine"></span></div></div>
     </div>
   </div>
 </section>
@@ -237,47 +261,46 @@ footer .fl{display:flex;flex-wrap:wrap;gap:20px}
 <section class="band feat flip quran" id="quran">
   <div class="wrap">
     <div class="copy">
-      <span class="kicker">The Holy Quran</span>
-      <h2>Read, listen and understand, word by word</h2>
-      <p class="lead">Tap any word to see its meaning. Follow along with beautiful recitation, pick the script you grew up with, and build a steady daily habit.</p>
+      <span class="kick">The Holy Quran</span>
+      <h2>Read, listen and understand. <span class="thin">Word by word.</span></h2>
+      <p class="lead">Tap any word to see its meaning. Follow beautiful recitation, choose the script you grew up with and build a steady daily habit.</p>
       <ul class="ticks">
         <li>Madani 15-line and IndoPak 16-line Mushaf</li>
         <li>Word-by-word meanings with Urdu and English translation</li>
-        <li>Recitation by 6 Qaris with auto play, and offline downloads with Premium</li>
-        <li>AI recitation coach that listens privately on your device and helps with Tajweed (Premium)</li>
+        <li>Recitation by 6 Qaris with auto play; offline downloads <span class="pro">Premium</span></li>
+        <li>AI recitation coach for your Tajweed, private on your device <span class="pro">Premium</span></li>
         <li>Daily goals, streaks, Hifz planner and Khatam tracker</li>
       </ul>
     </div>
-    <div class="pair" aria-hidden="true">
-      <div class="phone a"><img src="assets/reader.webp" alt=""></div>
-      <div class="phone b"><img src="assets/coach.webp" alt=""></div>
+    <div class="duo" aria-hidden="true"><div class="glow"></div><div class="floor"></div>
+      <div class="pair"><div class="iphone"><img src="assets/reader.webp" alt=""><span class="shine"></span></div><div class="iphone"><img src="assets/coach.webp" alt=""><span class="shine"></span></div></div>
     </div>
   </div>
 </section>
 
-<section class="band feat sunset" id="hadith">
+<section class="band feat hadith" id="hadith">
   <div class="wrap">
     <div class="copy">
-      <span class="kicker">Hadith library</span>
-      <h2>The words of the Prophet ﷺ, always with you</h2>
-      <p class="lead">A trusted library of authentic Hadith with exact references, in Arabic, English and Urdu. Start with a short collection, then go deeper.</p>
+      <span class="kick">Hadith library</span>
+      <h2>The words of the Prophet ﷺ, <span class="thin">always with you.</span></h2>
+      <p class="lead">Authentic Hadith with exact references, in Arabic, English and Urdu. Begin with a short collection, then go deeper.</p>
       <ul class="ticks">
         <li>Sahih al-Bukhari, Sahih Muslim and the six major books</li>
         <li>40 Hadith an-Nawawi and 40 Hadith Qudsi to begin</li>
-        <li>Listen to Sahih al-Bukhari in original Urdu recordings (Premium)</li>
-        <li>Search by exact reference, save favourites and download collections to read offline</li>
+        <li>Sahih al-Bukhari in original Urdu recordings <span class="pro">Premium</span></li>
+        <li>Search by exact reference, save favourites, read offline</li>
       </ul>
     </div>
-    <div class="solo" aria-hidden="true"><div class="phone"><img src="assets/hadith.webp" alt=""></div></div>
+    <div class="stage" aria-hidden="true"><div class="glow"></div><div class="floor"></div><div class="iphone"><img src="assets/hadith.webp" alt=""><span class="shine"></span></div></div>
   </div>
 </section>
 
-<section class="band feat flip lime" id="tasbeeh">
+<section class="band feat flip tasbeeh" id="tasbeeh">
   <div class="wrap">
     <div class="copy">
-      <span class="kicker">Tasbeeh & Dhikr</span>
-      <h2>A Tasbeeh you can feel</h2>
-      <p class="lead">Beads that move with every tap and a gentle vibration for each count, so you can keep your eyes closed and your heart present.</p>
+      <span class="kick">Tasbeeh & Dhikr</span>
+      <h2>A Tasbeeh <span class="thin">you can feel.</span></h2>
+      <p class="lead">Beads that move with every tap and a gentle vibration for each count, so your eyes can close and your heart can stay present.</p>
       <ul class="ticks">
         <li>Bead ring with targets of 33, 99 or your own number</li>
         <li>SubhanAllah, Alhamdulillah, Allahu Akbar, Salawat and more, with meanings</li>
@@ -285,55 +308,64 @@ footer .fl{display:flex;flex-wrap:wrap;gap:20px}
         <li>Morning and evening Adhkar and everyday Duas</li>
       </ul>
     </div>
-    <div class="solo" aria-hidden="true"><div class="phone"><img src="assets/tasbeeh.webp" alt=""></div></div>
+    <div class="stage" aria-hidden="true"><div class="glow"></div><div class="floor"></div><div class="iphone"><img src="assets/tasbeeh.webp" alt=""><span class="shine"></span></div></div>
   </div>
 </section>
 
-<section class="band feat teal" id="family">
+<section class="band feat family" id="family">
   <div class="wrap">
     <div class="copy">
-      <span class="kicker">Family Circle</span>
-      <h2>Grow in faith as a family</h2>
-      <p class="lead">Share one Quran Khatam with your family and finish it together. Each person gets their Juz, and children collect a star for every prayer. No rankings, no comparisons, just encouragement.</p>
+      <span class="kick">Family Circle</span>
+      <h2>Grow in faith, <span class="thin">together.</span></h2>
+      <p class="lead">Share one Quran Khatam and finish it as a family. Everyone gets their Juz, and children collect a star for every prayer. No rankings, only encouragement.</p>
       <ul class="ticks">
         <li>Shared Family Khatam, with Juz assigned automatically</li>
-        <li>Prayer star chart for kids, without a separate account</li>
+        <li>Prayer star chart for kids, with no separate account</li>
         <li>Family week: a gentle summary of what you did together</li>
         <li>Shared privately through iCloud with the people you invite</li>
       </ul>
     </div>
-    <div class="solo" aria-hidden="true"><div class="phone"><img src="assets/family.webp" alt=""></div></div>
+    <div class="stage" aria-hidden="true"><div class="glow"></div><div class="floor"></div><div class="iphone"><img src="assets/family.webp" alt=""><span class="shine"></span></div></div>
   </div>
 </section>
 
-<section class="band feat flip iris" id="ramadan">
+<section class="band feat flip ramadan" id="ramadan">
   <div class="wrap">
     <div class="copy">
-      <span class="kicker">Ramadan 30</span>
-      <h2>Your 30-day Ramadan plan</h2>
-      <p class="lead">One Juz and one small good deed each day takes you to a full Khatam by Eid, with the last ten nights marked so you can seek Laylat al-Qadr.</p>
+      <span class="kick">Ramadan 30 & Qibla</span>
+      <h2>A Khatam by Eid, <span class="thin">one day at a time.</span></h2>
+      <p class="lead">One Juz and one small good deed each day, with the odd nights of the last ten marked so you can seek Laylat al-Qadr. And the Qibla, wherever you are.</p>
       <ul class="ticks">
         <li>Daily Juz and a good deed, checked off in one tap</li>
         <li>Suhoor and Iftar times with reminders</li>
-        <li>The odd nights of the last ten highlighted</li>
+        <li>The last ten nights highlighted</li>
+        <li>Qibla compass with distance and a true-north bearing</li>
       </ul>
     </div>
-    <div class="solo" aria-hidden="true"><div class="phone"><img src="assets/ramadan.webp" alt=""></div></div>
+    <div class="duo" aria-hidden="true"><div class="glow"></div><div class="floor"></div>
+      <div class="pair"><div class="iphone"><img src="assets/ramadan.webp" alt=""><span class="shine"></span></div><div class="iphone"><img src="assets/qibla.webp" alt=""><span class="shine"></span></div></div>
+    </div>
   </div>
 </section>
 
-<section class="band more" id="more">
+<section class="band" id="more">
   <div class="wrap">
-    <h2>Everything for your day, in one calm app</h2>
-    <p class="lead" style="margin-top:18px">Built for every member of the family, from children learning their first letters to grandparents who want large, simple text.</p>
-    <div class="grid" id="cards"></div>
+    <span class="kick">And so much more</span>
+    <h2 style="margin-top:10px">Everything for your day. <span class="thin">In one calm app.</span></h2>
+    <div class="stats">
+      <div><b>6</b><span>world-famous Qaris</span></div>
+      <div><b>6+</b><span>major Hadith books</span></div>
+      <div><b>12</b><span>app languages</span></div>
+      <div><b>0</b><span>ads, ever</span></div>
+    </div>
+    <div class="bento" id="bento"></div>
   </div>
 </section>
 
-<section class="band gallery" id="screens">
+<section class="band" id="screens" style="background:var(--bg2);overflow:hidden">
   <div class="wrap">
     <div class="gal-head">
-      <h2>Take a look inside</h2>
+      <h2>Take a look <span class="thin">inside.</span></h2>
       <div class="gal-nav"><button type="button" id="prev" aria-label="Previous screens">←</button><button type="button" id="next" aria-label="Next screens">→</button></div>
     </div>
     <div class="rail" id="rail" tabindex="0" aria-label="App screenshots"></div>
@@ -342,54 +374,56 @@ footer .fl{display:flex;flex-wrap:wrap;gap:20px}
 
 <section class="band" id="languages">
   <div class="wrap">
-    <h2>Speaks your language</h2>
-    <p class="lead" style="margin-top:18px">The whole app, from the first screen to every setting, in 12 languages. Arabic reads right to left, as it should.</p>
+    <span class="kick">12 languages</span>
+    <h2 style="margin-top:10px">Speaks <span class="thin">your language.</span></h2>
+    <p class="lead" style="margin-top:22px">The whole app, from the first screen to every setting. Arabic reads right to left, as it should.</p>
     <div class="langs" id="langs"></div>
   </div>
 </section>
 
 <section class="band privacy" id="privacy">
   <div class="wrap">
-    <div>
-      <h2>Private by design</h2>
-      <p class="lead" style="margin-top:18px">Your worship is between you and Allah. Hidayah keeps your data on your device, never sells it and never shows ads.</p>
-    </div>
+    <span class="kick">Privacy</span>
+    <h2 style="margin-top:10px">Your worship is yours.</h2>
+    <p class="lead">Hidayah keeps your data on your device, never sells it and never shows ads.</p>
     <div class="promises">
       <div><b>No ads</b><span>Not now, not ever. Nothing interrupts your recitation.</span></div>
       <div><b>No tracking</b><span>No third-party trackers following what you read or pray.</span></div>
       <div><b>No account</b><span>Open the app and start. Sign-in is optional.</span></div>
       <div><b>On your device</b><span>Your data stays on your iPhone. Premium adds sync through your own iCloud.</span></div>
     </div>
+    <p class="more">Read the full <a href="https://docs.google.com/document/d/1O4wVet6ZEBkqneYeMetM-hwvb9PUGIVskB5j0s7xKZk/edit?tab=t.0#heading=h.iqwsv96uico5">Privacy Policy</a>.</p>
   </div>
 </section>
 
 <section class="band" id="premium">
   <div class="wrap">
-    <h2>Free for your daily worship. Premium when you want more.</h2>
-    <p class="lead" style="margin-top:18px">Prayer times, Azan, Qibla, Tasbeeh and the Quran are free. Premium unlocks the full experience, with a 7-day free trial on the yearly plan.</p>
-    <ul class="ticks" id="unlocks" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));margin-top:30px"><li>Download the whole Quran by 6 famous Qaris</li><li>Listen to Hadith, including Bukhari in Urdu</li><li>AI recitation coach for your Tajweed</li><li>Kids Qaida with stars and progress</li><li>Monthly reports and Quran challenges</li><li>Prayer countdown on the Lock Screen</li><li>Sync across devices with iCloud</li></ul>
+    <span class="kick">Premium</span>
+    <h2 style="margin-top:10px">Free for daily worship. <span class="thin">Premium for more.</span></h2>
+    <p class="lead" style="margin-top:22px">Prayer times, Azan, Qibla, Tasbeeh and the Quran are free. Premium unlocks the full experience, with a 7-day free trial on the yearly plan.</p>
+    <ul class="ticks unlocks"><li>Download the whole Quran by 6 famous Qaris</li><li>Listen to Hadith, including Bukhari in Urdu</li><li>AI recitation coach for your Tajweed</li><li>Kids Qaida with stars and progress</li><li>Monthly reports and Quran challenges</li><li>Prayer countdown on the Lock Screen</li><li>Sync across devices with iCloud</li></ul>
     <div class="plans">
-      <div class="plan best"><span class="tag">Most popular</span><h3>Yearly <span class="save">Save 50%</span></h3><div class="price">$29.99 <small>/ year</small></div><p>7 days free, then just $2.50 a month. We remind you before the trial ends.</p></div>
+      <div class="plan best"><span class="tag">Save 50%</span><h3>Yearly</h3><div class="price">$29.99 <small>/ year</small></div><p>7 days free, then just $2.50 a month. We remind you before the trial ends.</p></div>
       <div class="plan"><h3>Monthly</h3><div class="price">$4.99 <small>/ month</small></div><p>Cancel anytime from your App Store settings.</p></div>
       <div class="plan"><h3>Lifetime</h3><div class="price">$79.99 <small>once</small></div><p>Pay once and keep Premium forever.</p></div>
     </div>
-    <div class="free"><h3>Always free</h3><p>Prayer times with Azan, Qibla compass, Tasbeeh, Duas and the Quran with translation. No ads on any plan.</p></div>
-    <p style="margin-top:16px;font-size:14px;color:var(--soft)">US prices shown; your App Store shows the price in your currency. Subscriptions renew automatically unless cancelled at least 24 hours before the end of the current period.</p>
+    <div class="free"><b>Always free</b><p>Prayer times with Azan, Qibla compass, Tasbeeh, Duas and the Quran with translation. No ads on any plan.</p></div>
+    <p class="fine">US prices shown; the App Store shows the price in your currency. Subscriptions renew automatically unless cancelled at least 24 hours before the end of the current period. See our <a href="https://docs.google.com/document/d/1uRSl7sajZE6pHG27FN5ooIuKxOKjfLlUah5kZKRZ6uM/edit?tab=t.0">Terms of Use</a> and <a href="https://docs.google.com/document/d/1O4wVet6ZEBkqneYeMetM-hwvb9PUGIVskB5j0s7xKZk/edit?tab=t.0#heading=h.iqwsv96uico5">Privacy Policy</a>.</p>
   </div>
 </section>
 
-<section class="band faq" id="faq" style="background:var(--panel)">
+<section class="band faq" id="faq" style="background:var(--bg2)">
   <div class="wrap">
-    <h2>Questions</h2>
-    <div style="margin-top:28px" id="faqs"></div>
+    <h2>Questions.</h2>
+    <div style="margin-top:30px" id="faqs"></div>
   </div>
 </section>
 
 <section class="band final">
   <div class="wrap">
-    <img src="assets/icon.webp" alt="Hidayah app icon" width="96" height="96">
-    <h2>Begin with Bismillah</h2>
-    <p class="lead">Download Hidayah and make the Quran part of every day.</p>
+    <img class="icon" src="assets/icon.webp" alt="Hidayah app icon" width="112" height="112">
+    <h2>Begin with Bismillah.</h2>
+    <p class="lead">Download Hidayah and let the Quran light every day.</p>
     <a class="store" href="https://apps.apple.com/app/id6771751354" aria-label="Download Hidayah on the App Store">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.37 12.6c-.02-2.2 1.8-3.26 1.88-3.31-1.03-1.5-2.62-1.7-3.18-1.72-1.35-.14-2.64.8-3.33.8-.69 0-1.74-.78-2.87-.76-1.47.02-2.83.86-3.6 2.18-1.54 2.66-.39 6.6 1.1 8.76.73 1.06 1.6 2.24 2.73 2.2 1.1-.05 1.51-.71 2.84-.71 1.32 0 1.7.71 2.86.69 1.18-.02 1.93-1.07 2.65-2.13.84-1.22 1.18-2.41 1.2-2.47-.03-.01-2.3-.88-2.32-3.5zM14.2 6.1c.6-.73 1.01-1.75.9-2.76-.87.04-1.92.58-2.54 1.31-.56.64-1.05 1.67-.92 2.66.97.07 1.96-.49 2.56-1.21z"/></svg>
       <span><small>Download on the</small><b>App Store</b></span>
@@ -397,11 +431,14 @@ footer .fl{display:flex;flex-wrap:wrap;gap:20px}
   </div>
 </section>
 
-<footer class="band" style="padding-block:32px">
+<footer>
   <div class="wrap">
-    <a class="brand" href="#top" style="color:#fff"><img src="assets/icon.webp" alt="" width="34" height="34">Hidayah Quran Majeed</a>
+    <a class="brand" href="#top"><img src="assets/icon.webp" alt="" width="32" height="32">Hidayah Quran Majeed</a>
     <div class="fl">
-      <a href="#prayer">Features</a><a href="#premium">Premium</a><a href="#faq">FAQ</a><a href="https://apps.apple.com/app/id6771751354">App Store</a>
+      <a href="https://docs.google.com/document/d/1O4wVet6ZEBkqneYeMetM-hwvb9PUGIVskB5j0s7xKZk/edit?tab=t.0#heading=h.iqwsv96uico5">Privacy Policy</a>
+      <a href="https://docs.google.com/document/d/1uRSl7sajZE6pHG27FN5ooIuKxOKjfLlUah5kZKRZ6uM/edit?tab=t.0">Terms of Use</a>
+      <a href="#faq">FAQ</a>
+      <a href="https://apps.apple.com/app/id6771751354">App Store</a>
     </div>
     <span>© 2027 Hidayah</span>
   </div>
@@ -409,24 +446,28 @@ footer .fl{display:flex;flex-wrap:wrap;gap:20px}
 
 <script>
 {
-  const ic = p => `<svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="12" fill="${p[0]}"/>${p[1]}</svg>`;
-  const cards = [
-    ['Qibla compass', 'Find the direction of the Kaaba from anywhere, with distance and a true-north bearing.', ['#14a6a0','<circle cx="20" cy="20" r="11" fill="none" stroke="#fff" stroke-width="2.4"/><path d="M20 10l4 12-4-2-4 2z" fill="#d4f23f"/>']],
-    ['Widgets & Watch', 'Tick off prayers and count Tasbeeh from your Home Screen, or glance at your wrist.', ['#1fbf5b','<rect x="11" y="9" width="18" height="22" rx="6" fill="none" stroke="#fff" stroke-width="2.4"/><path d="M15 21l3 3 6-7" fill="none" stroke="#d4f23f" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>']],
-    ['Asaan mode', 'Large text and a simpler Home screen, made for elders and anyone who wants less on screen.', ['#ff7a3d','<text x="20" y="27" text-anchor="middle" font-size="18" font-family="Inter,sans-serif" font-weight="600" fill="#fff">Aa</text>']],
-    ['Kids Qaida', 'Children learn the Arabic letters step by step and collect stars as they go. Premium.', ['#7c6cf2','<path d="M20 9l3.2 6.6 7.3 1-5.3 5.1 1.3 7.2L20 25.5l-6.5 3.4 1.3-7.2-5.3-5.1 7.3-1z" fill="#d4f23f"/>']],
-    ['Nearby mosques & halal', 'Find mosques, Islamic centres and halal food near you with directions.', ['#0e9f6e','<path d="M20 9c-5 0-8.5 3.6-8.5 8.3C11.5 23.5 20 31 20 31s8.5-7.5 8.5-13.7C28.5 12.6 25 9 20 9z" fill="none" stroke="#fff" stroke-width="2.4"/><circle cx="20" cy="17.5" r="3" fill="#d4f23f"/>']],
-    ['Makkah & Madinah live', 'Watch the official live broadcasts from the Haramain.', ['#27348b','<rect x="9" y="12" width="22" height="16" rx="4" fill="none" stroke="#fff" stroke-width="2.4"/><path d="M18 16.5v7l6-3.5z" fill="#d4f23f"/>']],
-    ['Worship guides', 'Step-by-step guides for prayer, Wudu, Ramadan, Hajj and Umrah.', ['#ff5e8a','<path d="M11 11h8a3 3 0 013 3v15a3 3 0 00-3-3h-8zM29 11h-4a3 3 0 00-3 3v15a3 3 0 013-3h4z" fill="none" stroke="#fff" stroke-width="2.2" stroke-linejoin="round"/>']],
-    ['Greeting cards', 'Create beautiful Eid and Ramadan cards in your language and share them.', ['#4b3fc0','<rect x="10" y="12" width="20" height="16" rx="3" fill="none" stroke="#fff" stroke-width="2.4"/><path d="M10 14l10 7 10-7" fill="none" stroke="#d4f23f" stroke-width="2.4" stroke-linejoin="round"/>']],
-    ['Your year with the Quran', 'A private look back at your days, minutes and Ayahs read, to share only if you like.', ['#12a37a','<path d="M12 28V19M20 28V12M28 28v-6" stroke="#fff" stroke-width="3" stroke-linecap="round"/><circle cx="20" cy="12" r="2.5" fill="#d4f23f"/>']]
-  ];
-  document.getElementById('cards').innerHTML = cards.map(c => `<div class="card">${ic(c[2])}<h3>${c[0]}</h3><p>${c[1]}</p></div>`).join('');
+  const words = ['Quran word by word','Azan on time','Qibla anywhere','Tasbeeh you can feel','Hadith in 3 languages','Family Khatam','Ramadan 30','No ads, ever','12 languages'];
+  const chunk = words.map(w => `<span>${w}</span>`).join('');
+  document.getElementById('marq').innerHTML = chunk + chunk;
 
-  const shots = [['home','Home with the live prayer sky'],['reader','Word-by-word Quran reader'],['prayer','Prayer times'],['azaan','Azaan check'],['coach','AI recitation coach'],['hadith','Hadith library'],['tasbeeh','Tasbeeh with haptics'],['family','Family Circle'],['ramadan','Ramadan 30'],['qibla','Qibla compass'],['learn','Learn & explore'],['settings','Settings and Asaan mode']];
+  const svg = p => `<svg viewBox="0 0 24 24" aria-hidden="true">${p}</svg>`;
+  const cells = [
+    ['Widgets & Apple Watch','Tick off prayers and count Tasbeeh from your Home Screen, or glance at your wrist for the next prayer.','#1fbf5b','<rect x="7" y="4" width="10" height="16" rx="4" fill="none" stroke="#fff" stroke-width="2"/><path d="M9.5 12l2 2 3.5-4" fill="none" stroke="#d4f23f" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>','wide'],
+    ['Asaan mode','Large text and a simpler Home, made for elders.','#ff7a3d','<text x="12" y="17" text-anchor="middle" font-size="12" font-family="Inter,sans-serif" font-weight="700" fill="#fff">Aa</text>'],
+    ['Kids Qaida','Arabic letters step by step, with stars to collect. Premium.','#7c6cf2','<path d="M12 4l2.4 5 5.4.7-4 3.8 1 5.4L12 16.3 7.2 19l1-5.4-4-3.8 5.4-.7z" fill="#d4f23f"/>'],
+    ['Makkah & Madinah live','The official live broadcasts from the Haramain.','#27348b','<rect x="4" y="6" width="16" height="12" rx="3" fill="none" stroke="#fff" stroke-width="2"/><path d="M10.5 9.5v5l4.5-2.5z" fill="#d4f23f"/>'],
+    ['Worship guides','Prayer, Wudu, Ramadan, Hajj and Umrah, step by step.','#ff5e8a','<path d="M4 6h6a2 2 0 012 2v11a2 2 0 00-2-2H4zM20 6h-6a2 2 0 00-2 2v11a2 2 0 012-2h6z" fill="none" stroke="#fff" stroke-width="1.8" stroke-linejoin="round"/>'],
+    ['Nearby mosques & halal food','Mosques, Islamic centres and halal food near you, with private Apple Maps search and directions.','#0e9f6e','<path d="M12 3c-3.6 0-6 2.6-6 6 0 4.5 6 12 6 12s6-7.5 6-12c0-3.4-2.4-6-6-6z" fill="none" stroke="#fff" stroke-width="2"/><circle cx="12" cy="9" r="2.2" fill="#d4f23f"/>','wide'],
+    ['Greeting cards','Eid and Ramadan cards in your language, ready to share.','#4b3fc0','<rect x="4" y="6" width="16" height="12" rx="2.5" fill="none" stroke="#fff" stroke-width="2"/><path d="M4 8l8 5.5L20 8" fill="none" stroke="#d4f23f" stroke-width="2" stroke-linejoin="round"/>'],
+    ['Your year with the Quran','A private look back at your days, minutes and Ayahs read.','#12a37a','<path d="M6 19v-6M12 19V6M18 19v-9" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/><circle cx="12" cy="6" r="2" fill="#d4f23f"/>','wide'],
+    ['Streak pause','Travelling or unwell? Pause your streak and pick up where you left off.','#14a6a0','<circle cx="12" cy="12" r="8" fill="none" stroke="#fff" stroke-width="2"/><path d="M10 9v6M14 9v6" stroke="#d4f23f" stroke-width="2.4" stroke-linecap="round"/>']
+  ];
+  document.getElementById('bento').innerHTML = cells.map(c => `<div class="cell ${c[4]||''}" style="--c:${c[2]}"><span class="ico">${svg(c[3])}</span><h3>${c[0]}</h3><p>${c[1]}</p></div>`).join('');
+
+  const shots = [['home','Home with the live prayer sky'],['reader','Word-by-word Quran'],['prayer','Prayer times'],['azaan','Azaan check'],['coach','AI recitation coach'],['hadith','Hadith library'],['tasbeeh','Tasbeeh'],['family','Family Circle'],['ramadan','Ramadan 30'],['qibla','Qibla compass'],['learn','Learn & explore'],['settings','Settings & Asaan mode']];
   const rail = document.getElementById('rail');
-  rail.innerHTML = shots.map(s => `<figure><div class="phone"><img src="assets/${s[0]}.webp" alt="${s[1]} screen" loading="lazy"></div><figcaption>${s[1]}</figcaption></figure>`).join('');
-  const step = d => { const f = rail.querySelector('figure'); const w = f ? f.getBoundingClientRect().width + 22 : 280; rail.scrollBy({left: d * w * 2, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'}); };
+  rail.innerHTML = shots.map(s => `<figure><div class="iphone"><img src="assets/${s[0]}.webp" alt="${s[1]} screen" loading="lazy"><span class="shine"></span></div><figcaption>${s[1]}</figcaption></figure>`).join('');
+  const step = d => { const f = rail.querySelector('figure'); const w = f ? f.getBoundingClientRect().width + 28 : 280; rail.scrollBy({left: d * w * 2, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'}); };
   document.getElementById('prev').addEventListener('click', () => step(-1));
   document.getElementById('next').addEventListener('click', () => step(1));
   rail.addEventListener('keydown', e => { if (e.key === 'ArrowRight') { e.preventDefault(); step(1); } if (e.key === 'ArrowLeft') { e.preventDefault(); step(-1); } });
@@ -435,13 +476,13 @@ footer .fl{display:flex;flex-wrap:wrap;gap:20px}
   document.getElementById('langs').innerHTML = langs.map(l => `<div class="${l[2] || ''}"><b${l[2] ? ' dir="rtl" lang="ar"' : ''}>${l[0]}</b><span>${l[1]}</span></div>`).join('');
 
   const faqs = [
-    ['Is Hidayah free?', 'Yes. Prayer times with Azan, the Qibla compass, Tasbeeh, Duas and the Quran with translation are free, with no ads. Premium is optional and adds offline Quran audio, Hadith listening, the recitation coach, Kids Qaida, reports and iCloud sync, with a 7-day free trial on the yearly plan.'],
-    ['Does it work without the internet?', 'Prayer times, Tasbeeh and Qibla work offline, and you can download Hadith collections to read without a connection. With Premium you can also download the full Quran recitation to listen offline.'],
-    ['How accurate are the prayer times?', 'Times are calculated for your exact location, and you can choose your calculation method and fine-tune each prayer in Settings. Azaan check makes sure the Azan actually reaches you.'],
-    ['Which translations are included?', 'The Quran comes with word-by-word meanings and Urdu and English translations. The app itself is available in 12 languages.'],
-    ['Is my data private?', 'Yes. There are no ads and no third-party tracking, and no account is needed. Your progress stays on your device; Premium can sync it through your own iCloud.'],
-    ['Which devices are supported?', 'iPhone and iPad with iOS 17 or later, plus Apple Watch, Home and Lock Screen widgets, and Quran audio in CarPlay.'],
-    ['How do I cancel Premium?', 'Open Settings on your iPhone, tap your name, then Subscriptions, and choose Hidayah. Cancel at least 24 hours before the period ends to avoid renewal.']
+    ['Is Hidayah free?','Yes. Prayer times with Azan, the Qibla compass, Tasbeeh, Duas and the Quran with translation are free, with no ads. Premium is optional and adds offline Quran audio, Hadith listening, the recitation coach, Kids Qaida, reports and iCloud sync, with a 7-day free trial on the yearly plan.'],
+    ['Does it work without the internet?','Prayer times, Tasbeeh and Qibla work offline, and you can download Hadith collections to read without a connection. With Premium you can also download the full Quran recitation to listen offline.'],
+    ['How accurate are the prayer times?','Times are calculated for your exact location, and you can choose your calculation method and fine-tune each prayer in Settings. Azaan check makes sure the Azan actually reaches you.'],
+    ['Which translations are included?','The Quran comes with word-by-word meanings and Urdu and English translations. The app itself is available in 12 languages.'],
+    ['Is my data private?','Yes. There are no ads and no third-party tracking, and no account is needed. Your progress stays on your device; Premium can sync it through your own iCloud.'],
+    ['Which devices are supported?','iPhone and iPad with iOS 17 or later, plus Apple Watch, Home and Lock Screen widgets, and Quran audio in CarPlay.'],
+    ['How do I cancel Premium?','Open Settings on your iPhone, tap your name, then Subscriptions, and choose Hidayah. Cancel at least 24 hours before the period ends to avoid renewal.']
   ];
   document.getElementById('faqs').innerHTML = faqs.map(f => `<details><summary>${f[0]}</summary><p>${f[1]}</p></details>`).join('');
 }
